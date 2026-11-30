@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import vm from 'node:vm';
+import {serveAdvent, releaseState} from '../lib/advent-release.mjs';
+import {OPENED_KEY as LIVE_OPENED_KEY} from '../public/weihnachten26/edition/vault.mjs';
 import assert from 'node:assert/strict';
 import {un64,importKey,decipher,openedDoors,doorPositions,OPENED_KEY} from '../public/weihnachten26-test/edition/vault.mjs';
 
@@ -8,58 +9,62 @@ const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 const live = read('public/weihnachten26/index.html');
 const test = read('public/weihnachten26-test/index.html');
 
-class Element {
-  constructor() {
-    this.children = []; this.dataset = {}; this.style = { setProperty() {} };
-    this.clientHeight = 844; this.listeners = {}; this.classes = new Set();
-    this.classList = {
-      add: s => this.classes.add(s), remove: s => this.classes.delete(s),
-      toggle: (s, on) => on ? this.classes.add(s) : this.classes.delete(s),
-    };
-  }
-  append(...items) { this.children.push(...items); }
-  set innerHTML(value) { this.children = []; }
-  get innerHTML() { return ''; }
-  addEventListener(name, fn) { this.listeners[name] = fn; }
-  pause() {} load() {} removeAttribute() {} play() { return Promise.resolve(); }
-}
-
-function page(html, date, storage = new Map()) {
-  const elements = Object.fromEntries(['.stage', '.overlay', '.story', 'audio', '.snow'].map(s => [s, new Element()]));
-  const doors = Array.from({ length: 24 }, (_, i) => Object.assign(new Element(), { dataset: { day: String(i + 1) } }));
-  const alerts = [];
-  const document = {
-    querySelector: s => elements[s], querySelectorAll: s => s === '.door' ? doors : [],
-    createElement: () => new Element(), documentElement: new Element(), addEventListener() {},
-  };
-  const NativeDate = Date;
-  const context = {
-    document, ResizeObserver: class { observe() {} }, Intl,
-    Date: class extends NativeDate { constructor(...args) { super(...(args.length ? args : [date])); } },
-    localStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) },
-    alert: message => alerts.push(message),
-  };
-  vm.runInNewContext(html.match(/<script[^>]*>([\s\S]*?)<\/script>/i)[1], context);
-  return { elements, doors, alerts, storage };
-}
-
+const livePrefix = 'public/weihnachten26/';
+const liveEdition = JSON.parse(read(livePrefix + 'edition/edition.json'));
+const liveKey = await importKey(un64(liveEdition.editionKey));
+const liveJs = read(livePrefix + 'edition/winter.mjs');
+const url = 'https://otto-druck.de/weihnachten26/';
+const assets = { fetch: request => new Response(null, {status: request.headers.has('Range') ? 206 : 200}) };
+const fetchAt = (path, time, options) => serveAdvent(new Request(url + path, options), assets, time);
 let checks = 0;
+assert.equal(LIVE_OPENED_KEY, 'emi-2026-opened');
+assert.equal(liveEdition.format, 3);
+assert.deepEqual(Object.keys(liveEdition).sort(), ['covers', 'editionKey', 'format']);
+assert(!fs.existsSync(new URL(livePrefix + 'edition/calendar.bin', root)));
+assert(!liveJs.includes('weihnachten26-test') && !live.includes('Testfassung'));
+assert(live.includes('name="robots" content="noindex,nofollow,noarchive,noimageindex"'));
+
 for (let day = 1; day <= 24; day++) {
-  const midnight = new Date(Date.UTC(2026, 11, day) - 3600000);
-  const before = page(live, new Date(+midnight - 1).toISOString());
-  before.doors[day - 1].onclick();
-  assert.equal(before.alerts.length, 1, `Live ${day} blocked before midnight`);
-  const at = page(live, midnight.toISOString());
-  assert.equal(at.elements['.story'].children.length, 0, 'No automatic opening');
-  at.doors[day - 1].onclick();
-  assert.equal(at.alerts.length, 0);
-  assert(at.elements['.story'].children.length > 0);
-  const later = page(live, '2026-12-25T22:59:59Z', at.storage);
-  assert(later.doors[day - 1].classes.has('opened'));
-  later.doors[day - 1].onclick();
-  assert.equal(later.alerts.length, 0);
-  checks += 3;
+  const number = String(day).padStart(2, '0');
+  const folder = 'tage/' + number + '/';
+  const midnight = Date.parse('2026-12-' + number + 'T00:00:00+01:00');
+  const before = await fetchAt('freigaben', midnight - 1).json();
+  assert.equal(before.availableThrough, day - 1);
+  assert.equal(before.nextReleaseAt, midnight);
+  const state = await fetchAt('freigaben', midnight).json();
+  assert.equal(state.availableThrough, day);
+  assert.equal(state.serverNow, midnight);
+  assert.equal(state.nextReleaseAt, day === 24 ? null : midnight + 86400000);
+  const encrypted = fs.readFileSync(new URL(livePrefix + folder + 'karte.bin', root));
+  const card = JSON.parse(new TextDecoder().decode(await decipher(liveKey, 'karte-' + number + '.bin', encrypted)));
+  assert.equal(card.day, day);
+  assert(card.title && card.text.length && card.images.length && card.music.kind === 'audio');
+  const paths = [folder + 'karte.bin'];
+  for (const media of [...card.images, card.music, card.reference].filter(Boolean)) {
+    const path = media.assetURL ?? media.url ?? media.publicURL;
+    assert(path.startsWith('./' + folder), 'Live media assigned to the wrong day');
+    assert(fs.statSync(new URL(livePrefix + path, root)).size > 0);
+    paths.push(path.slice(2));
+  }
+  for (const path of paths) {
+    for (const method of ['GET', 'HEAD']) {
+      const locked = await fetchAt(path, midnight - 1, {method});
+      assert.equal(locked.status, 404);
+      assert(locked.headers.get('Cache-Control').includes('no-store'));
+      assert.equal(await locked.text(), '');
+      assert.equal((await fetchAt(path, midnight, {method})).status, 200);
+      assert.equal((await fetchAt(path, Date.parse('2026-12-25T18:00:00+01:00'), {method})).status, 200);
+      checks += 3;
+    }
+  }
 }
+
+assert.equal(releaseState(Date.parse('2026-11-01T10:00:00Z')).availableThrough, 0);
+assert.equal(fetchAt('tage/01/karte.bin', Date.parse('2026-12-03T11:00:00Z'), {headers: {Range: 'bytes=0-31'}}).status, 206);
+assert.equal(fetchAt('freigaben', Date.now(), {method: 'POST'}).status, 405);
+assert.equal(await fetchAt('freigaben', Date.now(), {method: 'HEAD'}).text(), '');
+assert.equal(fetchAt('../weihnachten26-test/', Date.now()), null);
+assert.equal(fetchAt('../kontakt', Date.now()), null);
 
 assert.equal(OPENED_KEY,'emi-2026-test-opened');
 assert.deepEqual([...openedDoors('[1,3,3,27,null]')],[1,3]);
@@ -121,8 +126,6 @@ assert(!testJs.includes("'emi-2026-opened'")&&!testJs.includes('new Date('));
   console.log('Private edition checked: covers, distinct pictures, 24 music assignments and local audio sources.');
 }
 
-const delayed = page(live, '2026-12-03T11:00:00Z');
-delayed.doors[0].onclick(); assert.equal(delayed.alerts.length, 0); checks++;
 assert(test.includes('name="robots" content="noindex,nofollow,noarchive,noimageindex"'));
 assert(!test.includes('/weihnachten26/'));
 assert(read('public/_headers').includes('/weihnachten26-test/*\n  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex'));

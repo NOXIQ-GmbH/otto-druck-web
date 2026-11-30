@@ -82,6 +82,8 @@ function clearSound() {
 }
 function closeStory(){if(credits.open)credits.close();sceneSeq++;clearSound();active=null;pics.replaceChildren();letter.replaceChildren();if(dialog.open)dialog.close();trigger?.focus({preventScroll:true});}
 function outbound(label,href){const a=el('a',null,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+// A four-millisecond silent WAV reserves playback on the opening tap while private audio decrypts.
+const unlockSound = 'data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 function switchSound(day) {
   const track = day.music;
   if (track.kind !== 'audio') {
@@ -117,9 +119,12 @@ function switchSound(day) {
     triedFullFile = true;
     show('Wird geladen …');
     try {
-      const response = await fetch(track.url, {signal: request.signal, credentials: 'same-origin'});
+      const url = track.file ? './edition/' + track.file : track.url;
+      const response = await fetch(url, {signal: request.signal, credentials: 'same-origin'});
       if (!response.ok) throw new Error('HTTP ' + response.status);
-      const file = await response.blob();
+      const file = track.file
+        ? new Blob([await decipher(key, track.file, await response.arrayBuffer())], {type: 'audio/mpeg'})
+        : await response.blob();
       if (trackAudio !== audio) return;
       objectURL = URL.createObjectURL(file);
       audio.src = objectURL;
@@ -148,19 +153,23 @@ function switchSound(day) {
 
   control.onclick = () => {
     if (loadingFile) return;
-    if (audio.error && !objectURL) loadFullFile();
+    if ((track.file || audio.error) && !objectURL) loadFullFile();
     else if (audio.paused || audio.ended || audio.error) {
       if (audio.error) audio.load();
       play();
     }
     else audio.pause();
   };
-  audio.addEventListener('playing', () => show('Pause'));
-  audio.addEventListener('pause', () => show('Abspielen'));
-  audio.addEventListener('ended', () => show('Noch einmal'));
+  function showPlayback(action) {
+    if (!track.file || objectURL) show(action);
+  }
+  audio.addEventListener('playing', () => showPlayback('Pause'));
+  audio.addEventListener('pause', () => showPlayback('Abspielen'));
+  audio.addEventListener('ended', () => showPlayback('Noch einmal'));
   audio.addEventListener('error', mediaError);
-  audio.src = track.url;
+  audio.src = track.file ? unlockSound : track.url;
   play();
+  if (track.file) loadFullFile();
 }
 function makeLetter(d){letter.replaceChildren();const date=el('div','date',d.day+'. Dezember 2026');const title=el('h2','',d.title);title.id='storytitle';letter.append(date,title);
   for(const [i,t] of d.text.entries())letter.append(el('p',i===d.text.length-1?'sign':null,t));if(d.missing)letter.append(el('p','notice',d.missing));}

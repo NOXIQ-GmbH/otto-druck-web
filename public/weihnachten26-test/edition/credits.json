@@ -49,26 +49,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   },
   {
-    "file": "day11.webp",
     "day": 11,
-    "title": "Schloss Moritzburg am verschneiten Schlossteich",
-    "artist": "OlesyaV",
-    "source": "https://commons.wikimedia.org/wiki/File:Moritzburg_in_winter.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "note": "Schon im veröffentlichten Kalender verlinkte Originalfotografie mit verschneitem Vordergrund; ohne Beschnitt verkleinert und als WebP gespeichert.",
-    "credit": "Schloss Moritzburg am verschneiten Schlossteich · OlesyaV. Schon im veröffentlichten Kalender verlinkte Originalfotografie mit verschneitem Vordergrund; ohne Beschnitt verkleinert und als WebP gespeichert."
+    "file": "./edition/photos/bild-11.webp",
+    "title": "Die zugefrorene Elbe an der Friedrich-August-Brücke",
+    "artist": "Unbekannt · Postkartensammlung Holger Naumann, PKSHN 10395",
+    "source": "https://commons.wikimedia.org/wiki/File:Dresden,_Die_zugefrorene_Elbe,_Friedrich_August-Br%C3%BCcke,_PKSHN_10395_(Page_1).tif",
+    "license": "Gemeinfrei · Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "note": "Historische Ansichtskarte aus Dresden. Das Aufnahmejahr ist nicht überliefert. Für den Kalender verkleinert und als WebP gespeichert.",
+    "credit": "Die zugefrorene Elbe an der Friedrich-August-Brücke · Unbekannt · Postkartensammlung Holger Naumann, PKSHN 10395. Historische Ansichtskarte aus Dresden. Das Aufnahmejahr ist nicht überliefert. Für den Kalender verkleinert und als WebP gespeichert."
   },
   {
-    "file": "day14.webp",
     "day": 14,
-    "title": "Dresdner Semperoper im Schnee",
-    "artist": "Christoph Münch",
-    "source": "https://commons.wikimedia.org/wiki/File:Dresden_Altstadt_-_Semperoper_im_Schnee,_Foto_Christoph_M%C3%BCnch.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "note": "Schon im veröffentlichten Kalender verlinkte Originalfotografie der Oper mit komplett sichtbarem Dach, Tageslicht über dem Schnee; WebP ohne Beschnitt.",
-    "credit": "Dresdner Semperoper im Schnee · Christoph Münch. Schon im veröffentlichten Kalender verlinkte Originalfotografie der Oper mit komplett sichtbarem Dach, Tageslicht über dem Schnee; WebP ohne Beschnitt."
+    "file": "./edition/photos/bild-14.webp",
+    "title": "Dresdner Striezelmarkt auf dem Neumarkt, 1937",
+    "artist": "Walter Möbius · SLUB Dresden / Deutsche Fotothek, df_hauptkatalog_0058475",
+    "source": "https://www.europeana.eu/de/item/440/item_YZK7IKSY2RYFNFLJ6BOHOLTGLWUHY7KW",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Blick von der Treppe des Johanneums. Die Schwarzweißfotografie ist im Originalausschnitt als WebP wiedergegeben.",
+    "credit": "Dresdner Striezelmarkt auf dem Neumarkt, 1937 · Walter Möbius · SLUB Dresden / Deutsche Fotothek, df_hauptkatalog_0058475. Blick von der Treppe des Johanneums. Die Schwarzweißfotografie ist im Originalausschnitt als WebP wiedergegeben."
   },
   {
     "file": "day15.webp",
@@ -82,15 +82,15 @@
     "credit": "Schloss Pillnitz, Bergpalais im Winter · Erich Braun / Brück & Sohn Kunstverlag, Meißen (Archiv-Nr. 33599). Schon im veröffentlichten Kalender verlinkte fotografische Winteransicht; ohne Beschnitt verkleinert und als WebP gespeichert."
   },
   {
-    "file": "day16.webp",
     "day": 16,
-    "title": "Schloss Moritzburg in der Dämmerung",
-    "artist": "Dr. Bernd Gross",
+    "file": "./edition/photos/bild-16.webp",
+    "title": "Schloss Moritzburg im Schnee mit Christbaum",
+    "artist": "Dr. Bernd Gross · Originalfotografie „Schloss Moritzburg im Winter 08“",
     "source": "https://commons.wikimedia.org/wiki/File:Schloss_Moritzburg_im_Winter_08.JPG",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "note": "Schon im veröffentlichten Kalender verlinkte Winteraufnahme vom realen Drehort, eigenständig und verschieden von Tag 11. Keine Filmszene, keine Aufnahme der Schauspieler. Ohne Beschnitt als WebP verkleinert.",
-    "credit": "Schloss Moritzburg in der Dämmerung · Dr. Bernd Gross. Schon im veröffentlichten Kalender verlinkte Winteraufnahme vom realen Drehort, eigenständig und verschieden von Tag 11. Keine Filmszene, keine Aufnahme der Schauspieler. Ohne Beschnitt als WebP verkleinert."
+    "note": "Für den Adventskalender mit KI winterlich bearbeitet. Schnee und der beleuchtete Christbaum wurden ergänzt. Die Bearbeitung steht unter CC BY-SA 4.0.",
+    "credit": "Schloss Moritzburg im Schnee mit Christbaum · Dr. Bernd Gross · Originalfotografie „Schloss Moritzburg im Winter 08“. Für den Adventskalender mit KI winterlich bearbeitet. Schnee und der beleuchtete Christbaum wurden ergänzt. Die Bearbeitung steht unter CC BY-SA 4.0."
   },
   {
     "file": "day17.webp",

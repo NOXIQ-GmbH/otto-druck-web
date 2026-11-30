@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="70" viewBox="0 0 180 70">
+  <defs><g id="rose" stroke="#b09b74" stroke-width="1.2"><path fill="#fffbed" d="M0-12q5-6 10-1 7 0 8 8 6 6 0 12-1 8-10 8-7 6-14 0-9 0-10-8-6-6 0-13 0-6 8-8z"/><path fill="none" d="M-8-4q5-10 12-3 9-4 9 4 2 6-5 8-4 6-10 3-7 1-8-6-3-7 6-8m2 2q5-3 8 1 4 4-2 7-6 0-7-5l5 2"/></g></defs>
+  <g fill="none" stroke="#7f8867" stroke-width="1.4"><path d="M0 65Q48 42 79 19T168 8M0 66Q57 54 94 37"/><path d="M18 57l3-12m4 10 5-15m4 10 8-17m-4 15 13-15m-4 10 16-14m5-5 12-15m-4 19 14-16m18 13 13-13"/></g>
+  <g fill="#83916e"><path d="M42 45q5-20 22-18-5 15-22 18m10-6q16-10 28-4-10 9-28 4m34-15q8-11 21-10-4 12-21 10m35-10q14-10 23-5-7 7-23 5"/></g>
+  <use href="#rose" transform="translate(40 43) scale(.8)"/><use href="#rose" transform="translate(62 28) scale(.63)"/><use href="#rose" transform="translate(17 57) scale(.52)"/>
+  <g fill="#faf6dc" stroke="#bc9d60" stroke-width=".6"><path d="m93 20 2-6 2 6 6 2-6 2-2 6-2-6-6-2z"/><path d="m131 12 1-4 2 4 4 1-4 2-2 4-1-4-4-2z"/></g>
+</svg>

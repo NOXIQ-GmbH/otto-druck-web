@@ -1,42 +1,39 @@
-import {OPENED_KEY,ITERATIONS,b64,un64,derive,importKey,decipher,openedDoors,doorPositions} from './vault.mjs';
+import {OPENED_KEY,un64,importKey,decipher,openedDoors,doorPositions} from './vault.mjs?v=7';
 const $=s=>document.querySelector(s),el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a;};
-const gate=$('#gate'),cal=$('#calendar'),unlock=$('#unlock'),pass=$('#pass'),gateState=$('#gateState'),cover=$('#cover'),doors=$('#doors'),dialog=$('#experience'),art=$('#artwork'),pics=$('#pictures'),paper=$('#parchment'),letter=$('#letter'),sound=$('#sound'),credits=$('#credits');
+const loading=$('#loading'),cal=$('#calendar'),cover=$('#cover'),doors=$('#doors'),dialog=$('#experience'),art=$('#artwork'),pics=$('#pictures'),paper=$('#parchment'),letter=$('#letter'),sound=$('#sound'),credits=$('#credits');
 const mobile=()=>window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 const opened=openedDoors(safeGet(localStorage,OPENED_KEY)),urls=new Map(),painted=new Map();
-let descriptor,key,catalog,active,trigger,drawSeq=0,sceneSeq=0,trackAudio,coverKey,coverImg,invalidateSession=0;
+let key,catalog,active,trigger,drawSeq=0,sceneSeq=0,trackAudio,coverKey,coverImg;
 let releaseRecording;
-const storageID=()=> 'emis:test:view:'+descriptor.salt;
 function safeGet(store,k){try{return store.getItem(k)}catch{return null}}
 function safeSet(store,k,v){try{if(v===null)store.removeItem(k);else store.setItem(k,v)}catch{}}
 async function get(path){const r=await fetch('./edition/'+path,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);return r;}
-async function unlockWith(bits){
-  const k=await importKey(bits);const bytes=await(await get(descriptor.catalog)).arrayBuffer();
-  const decoded=JSON.parse(new TextDecoder().decode(await decipher(k,descriptor.catalog,bytes)));
-  if(decoded.days?.length!==24)throw Error('Falsche Edition');
-  key=k;safeSet(sessionStorage,storageID(),b64(bits));pass.value='';mountEdition(decoded);
+export async function startCalendar() {
+  try {
+    const edition = await (await get('edition.json')).json();
+    if (edition.format !== 2) throw Error('Unbekannte Testfassung');
+    key = await importKey(un64(edition.editionKey));
+    const bytes = await (await get(edition.catalog)).arrayBuffer();
+    const decoded = JSON.parse(new TextDecoder().decode(await decipher(key, edition.catalog, bytes)));
+    if (decoded.days?.length !== 24) throw Error('Unvollständige Testfassung');
+    catalog = decoded;
+    loading.hidden = true;
+    cal.hidden = false;
+    renderBoard();
+    requestAnimationFrame(() => doors.querySelector('button')?.focus({preventScroll: true}));
+  } catch {
+    loading.textContent = 'Der Testkalender konnte nicht geladen werden. Bitte lade die Seite erneut.';
+  }
 }
-// Presentation consumes already-decoded content. It cannot grant access to,
-// fetch, or decrypt a private catalog without the independently derived key.
-export function mountEdition(decoded){
-  if(decoded.days?.length!==24)throw Error('Unvollständige Ausgabe');catalog=decoded;
-  gate.hidden=true;cal.hidden=false;renderBoard();requestAnimationFrame(()=>doors.querySelector('button')?.focus({preventScroll:true}));
-}
-export async function startPrivate(){
-  try{descriptor=await(await get('edition.json')).json();if(descriptor.format!==1||descriptor.iterations!==ITERATIONS)throw Error();
-    const saved=safeGet(sessionStorage,storageID());if(saved)try{await unlockWith(un64(saved));}catch{safeSet(sessionStorage,storageID(),null)}
-  }catch{gateState.textContent='Die Testfassung konnte nicht geladen werden. Bitte lade die Seite erneut.'}
-}
-unlock.addEventListener('submit',async e=>{e.preventDefault();if(!descriptor)return;const b=$('#submit');b.disabled=true;gateState.textContent='Kalender wird entschlüsselt …';try{await unlockWith(await derive(pass.value.trim(),descriptor.salt));gateState.textContent='';}catch{gateState.textContent='Öffnen nicht möglich. Prüfe das Passwort und die Verbindung.';pass.select()}finally{b.disabled=false}});
 async function imageURL(data){
   if(!data)return null;
   if(data.publicURL)return data.publicURL;
   const name=data.file;if(!/^[a-z0-9-]+\.bin$/.test(name))throw Error('Unbekanntes Motiv');
-  if(!urls.has(name)){const localKey=key,session=invalidateSession;
-    const pending=(async()=>{const plain=await decipher(localKey,name,await(await get(name)).arrayBuffer());if(session!==invalidateSession)throw Error();return URL.createObjectURL(new Blob([plain],{type:data.mime||'image/webp'}));})();
+  if(!urls.has(name)){const localKey=key;
+    const pending=(async()=>{const plain=await decipher(localKey,name,await(await get(name)).arrayBuffer());return URL.createObjectURL(new Blob([plain],{type:data.mime||'image/webp'}));})();
     urls.set(name,pending);pending.catch(()=>{if(urls.get(name)===pending)urls.delete(name);});}
   return urls.get(name);
 }
-$('#lock').onclick=()=>{safeSet(sessionStorage,storageID(),null);invalidateSession++;location.reload()};
 function stamp(b,d){b.classList.toggle('opened',opened.has(d.day));b.setAttribute('aria-label',d.day+'. Dezember'+(opened.has(d.day)?', bereits geöffnet':'')+' – '+d.title);if(opened.has(d.day)&&d.thumb)b.style.setProperty('--peek','url('+d.thumb+')');}
 function positions(){for(const p of doorPositions(mobile())){const b=painted.get(p.day);if(b)Object.assign(b.style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%'});}}
 function renderBoard(){

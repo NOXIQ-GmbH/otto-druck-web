@@ -16,28 +16,17 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32-20261130-v2.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16-20261130-v2.png">
   <link rel="manifest" href="./manifest.webmanifest?v=3">
-  <link rel="stylesheet" href="./edition/winter.css?v=4">
-  <script type="module" src="./edition/boot.mjs?v=6"></script>
+  <link rel="stylesheet" href="./edition/winter.css?v=7">
+  <script type="module" src="./edition/boot.mjs?v=7"></script>
 </head>
 <body>
-  <main id="gate">
-    <form id="unlock">
-      <img class="seal" src="./apple-touch-icon-20261130-v2.png" alt="">
-      <p class="eyebrow">Private Testfassung · Advent 2026</p>
-      <h1>Emis Advent</h1>
-      <p>24 besondere Momente für Emily</p>
-      <label for="pass">Kalender-Passwort</label>
-      <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
-      <button id="submit" type="submit">Testkalender öffnen</button>
-      <p id="gateState" role="status" aria-live="polite"></p>
-    </form>
-  </main>
+  <div id="loading" role="status">Der Testkalender wird geöffnet …</div>
   <main id="calendar" hidden>
     <canvas id="cover" aria-hidden="true"></canvas>
     <div class="snow" aria-hidden="true"></div>
     <header class="mast"><small>Advent 2026 · Testfassung</small><h1>24 besondere Momente für Emily</h1><p>Mit Liebe, von Papa.</p></header>
     <nav id="doors" aria-label="Die 24 Adventstürchen"></nav>
-    <footer><span>Ein Türchen antippen</span><button id="lock" type="button">Test sperren</button></footer>
+    <footer><span>Ein Türchen antippen</span></footer>
   </main>
   <dialog id="experience" aria-labelledby="storytitle">
     <div id="spread">
@@ -55,6 +44,6 @@
   <dialog id="credits" aria-labelledby="creditsTitle">
     <h2 id="creditsTitle">Quellen zu diesem Türchen</h2><div id="references"></div><button id="back" type="button">Zurück</button>
   </dialog>
-  <noscript>Zum Entschlüsseln des privaten Kalenders muss JavaScript aktiviert sein.</noscript>
+  <noscript>Zum Anzeigen des Kalenders muss JavaScript aktiviert sein.</noscript>
 </body>
 </html>

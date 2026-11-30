@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {derive,importKey,decipher,openedDoors,doorPositions,OPENED_KEY,ITERATIONS} from '../public/weihnachten26-test/edition/vault.mjs';
+import {un64,importKey,decipher,openedDoors,doorPositions,OPENED_KEY} from '../public/weihnachten26-test/edition/vault.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
@@ -68,9 +68,9 @@ assert(!test.includes('data:image')&&!test.includes('const data='));
 const prefix='public/weihnachten26-test/';
 const meta=JSON.parse(read(prefix+'edition/edition.json'));
 const enc=f=>fs.readFileSync(new URL(prefix+'edition/'+f,root));
-assert.equal(meta.iterations,ITERATIONS);
-const wrong=await importKey(await derive('deliberately-not-the-passphrase',meta.salt));
-await assert.rejects(decipher(wrong,meta.catalog,enc(meta.catalog)));
+assert.equal(meta.format, 2);
+assert.equal(un64(meta.editionKey).length, 32);
+assert(!/type=["']password|id=["'](?:unlock|lock)["']/.test(test));
 for(const mobile of [false,true]){
   const cells=doorPositions(mobile);assert.equal(cells.length,24);assert.equal(new Set(cells.map(p=>p.day)).size,24);
   for(let i=0;i<24;i++){const a=cells[i];assert(a.x>=0&&a.y>=0&&a.x+a.w<=100&&a.y+a.h<=100);
@@ -78,9 +78,8 @@ for(const mobile of [false,true]){
 }
 const testJs=read(prefix+'edition/winter.mjs');
 assert(!testJs.includes("'emi-2026-opened'")&&!testJs.includes('new Date('));
-const args=process.argv.slice(2);
-if(args[0]){
-  const key=await importKey(await derive(fs.readFileSync(args[0],'utf8').trim(),meta.salt));
+{
+  const key = await importKey(un64(meta.editionKey));
   const cat=JSON.parse(new TextDecoder().decode(await decipher(key,meta.catalog,enc(meta.catalog))));
   assert.equal(cat.days.length,24);
   assert(!/youtu(?:be|\.be)/i.test(JSON.stringify(cat)), 'Video links in the private edition');
@@ -131,4 +130,4 @@ for (const prefix of ['weihnachten26', 'weihnachten26-test']) {
   assert.equal(manifest.id, `/${prefix}/`);
   assert(manifest.icons.every(i => i.src.startsWith(`/${prefix}/`)));
 }
-console.log(`PASS ${checks} calendar scenarios: live date gates, persistence, the private test gate, nonoverlapping doors, independent state, noindex and app scopes.`);
+console.log(`PASS ${checks} calendar scenarios: live date gates, persistence, passwordless test access, nonoverlapping doors, independent state, noindex and app scopes.`);

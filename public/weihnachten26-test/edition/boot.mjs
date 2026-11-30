@@ -1,2 +1,2 @@
-import {startPrivate} from './winter.mjs?v=6';
-startPrivate();
+import {startCalendar} from './winter.mjs?v=7';
+startCalendar();

@@ -1,11 +1,5 @@
 export const OPENED_KEY='emi-2026-test-opened';
-export const ITERATIONS=600000;
-export const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
 export const un64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
-export async function derive(password,salt){
-  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
-  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:un64(salt),hash:'SHA-256',iterations:ITERATIONS},raw,256));
-}
 export const importKey=bits=>crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
 export async function decipher(key,path,bytes){
   const a=new Uint8Array(bytes);

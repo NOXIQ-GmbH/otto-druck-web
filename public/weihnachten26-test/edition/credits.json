@@ -137,12 +137,183 @@
     "credit": "Weihnachtsstube mit Kaminfeuer · Hồng Quang Official. Vollständige Fotografie, verkleinert und als WebP gespeichert."
   },
   {
-    "file": "./music/24-kirchenglocken.mp3",
-    "title": "Festgeläut der Marienkirche Rostock",
-    "artist": "Schiwago",
-    "source": "https://commons.wikimedia.org/wiki/File:Rostock_Marienkirche_volles_Gelaeut.ogg",
-    "credit": "Aufnahme: Schiwago · volles Geläut der fünf Glocken zur Glockenweihe, 7. Mai 2011 · ohne Begleitmusik; für die Wiedergabe in MP3 konvertiert, gleiche Lizenz.",
+    "file": "./music/03-aufnahme.mp3",
+    "day": 3,
+    "title": "O du fröhliche",
+    "artist": "Julia Niedermaier",
+    "source": "https://librivox.org/christmas-carol-collection-2014/",
+    "license": "Freie Nutzung (LibriVox)",
+    "licenseUrl": "https://librivox.org/pages/public-domain/",
+    "credit": "Julia Niedermaier · LibriVox, Christmas Carol Collection 2014, Nr. 3 · Johannes Daniel Falk und Heinrich Holzschuher. Die gesprochenen Ansagen wurden entfernt."
+  },
+  {
+    "file": "./music/05-aufnahme.mp3",
+    "day": 5,
+    "title": "O Tannenbaum",
+    "artist": "Amelia Chesley",
+    "source": "https://librivox.org/christmas-carol-collection-2017-by-various/",
+    "license": "Freie Nutzung (LibriVox)",
+    "licenseUrl": "https://librivox.org/pages/public-domain/",
+    "credit": "Amelia Chesley · LibriVox, Christmas Carol Collection 2017, Nr. 17 · Text von Ernst Anschütz. Die gesprochenen Ansagen wurden entfernt."
+  },
+  {
+    "file": "./music/06-aufnahme.mp3",
+    "day": 6,
+    "title": "Lasst uns froh und munter sein",
+    "artist": "Lisa",
+    "source": "https://www.jamendo.com/track/1296689",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Lisa · 7 jährige Lisa singt Weihnachtslieder, 2015, Titel 11. Die lange Pause nach dem letzten Ton wurde gekürzt, der Pegel angepasst. Diese Fassung steht ebenfalls unter CC BY-SA 3.0."
+  },
+  {
+    "file": "./music/07-aufnahme.mp3",
+    "day": 7,
+    "title": "Ihr Kinderlein, kommet",
+    "artist": "Christine Cremer und Kinderchor",
+    "source": "https://lieder-kk-e-s.podigee.io/43-eg",
+    "license": "Freigabe des Kirchenkreises",
+    "licenseUrl": "https://www.kirchenkreis-eisleben-soemmerda.de/gesang-und-orgel/",
+    "credit": "Christine Cremer und Kinderchor · Evangelischer Kirchenkreis Eisleben-Sömmerda, EG 43, Strophen 1 und 3. Freie Verwendung gemäß der Veröffentlichung des Kirchenkreises."
+  },
+  {
+    "file": "./music/08-aufnahme.mp3",
+    "day": 8,
+    "title": "Kling, Glöckchen, klingelingeling",
+    "artist": "Claudia Salto",
+    "source": "https://librivox.org/christmas-carol-collection-2014/",
+    "license": "Freie Nutzung (LibriVox)",
+    "licenseUrl": "https://librivox.org/pages/public-domain/",
+    "credit": "Claudia Salto · LibriVox, Christmas Carol Collection 2014, Nr. 17 · Text Karl Enslin. Die gesprochenen Ansagen wurden entfernt."
+  },
+  {
+    "file": "./music/11-aufnahme.mp3",
+    "day": 11,
+    "title": "Süßer die Glocken nie klingen",
+    "artist": "Sonia",
+    "source": "https://librivox.org/christmas-carol-collection-2016-by-various/",
+    "license": "Public Domain · LibriVox",
+    "licenseUrl": "https://librivox.org/pages/public-domain/",
+    "credit": "Gesang: Sonia · LibriVox, Christmas Carol Collection 2016, Nr. 21. Gesprochene Ansage und Absage entfernt. Lautstärke angeglichen."
+  },
+  {
+    "file": "./music/12-aufnahme.mp3",
+    "day": 12,
+    "title": "Morgen, Kinder, wird’s was geben",
+    "artist": "Sabine Murza · Ronny Matthes",
+    "source": "https://www.jamendo.com/track/965449",
+    "license": "CC BY-NC-ND 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/3.0/deed.de",
+    "credit": "Gesang: Sabine Murza · Produktion: Ronny Matthes / Matthesmusic. Jamendo-Album 113540, Titel 9. Originalaufnahme unverändert."
+  },
+  {
+    "file": "./music/14-aufnahme.mp3",
+    "day": 14,
+    "title": "Alle Jahre wieder",
+    "artist": "Julia Niedermaier",
+    "source": "https://librivox.org/christmas-carol-collection-2012/",
+    "license": "CC0 1.0 · LibriVox",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.de",
+    "credit": "Gesang: Julia Niedermaier · LibriVox, Christmas Carol Collection 2012, Nr. 2. Gesprochene Ansage und Absage entfernt. Lautstärke angeglichen."
+  },
+  {
+    "file": "./music/15-aufnahme.mp3",
+    "day": 15,
+    "title": "Es ist ein Ros entsprungen",
+    "artist": "Ruth Golding",
+    "source": "https://librivox.org/christmas-carol-collection-2012/",
+    "license": "CC0 1.0 · LibriVox",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.de",
+    "credit": "Gesang: Ruth Golding · Satz: Michael Praetorius · LibriVox, Christmas Carol Collection 2012, Nr. 8. Gesprochene Ansage und Absage entfernt. Lautstärke angeglichen."
+  },
+  {
+    "file": "./music/16-aufnahme.mp3",
+    "day": 16,
+    "title": "Schneeflöckchen, Weißröckchen",
+    "artist": "Lisa",
+    "source": "https://www.jamendo.com/track/1296699",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.de",
+    "credit": "Gesang: Lisa · Album „7 jährige Lisa singt Weihnachtslieder“, 2015, Titel 19. Lautstärke angeglichen. Diese Fassung steht ebenfalls unter CC BY-SA 3.0."
+  },
+  {
+    "file": "./music/17-aufnahme.mp3",
+    "day": 17,
+    "title": "Am Weihnachtsbaum die Lichter brennen",
+    "artist": "Sabine Murza · Ronny Matthes",
+    "source": "https://www.jamendo.com/track/1294934",
+    "license": "CC BY-NC-ND 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/3.0/deed.de",
+    "credit": "Gesang: Sabine Murza · Produktion: Ronny Matthes / Matthesmusic. Jamendo-Album 154178, Titel 1. Originalaufnahme unverändert."
+  },
+  {
+    "file": "./music/18-aufnahme.mp3",
+    "day": 18,
+    "title": "Tochter Zion, freue dich",
+    "artist": "Thalia Oelze und Martina Pohl",
+    "source": "https://lieder-kk-e-s.podigee.io/13-eg",
+    "license": "Freie Verwendung laut Kirchenkreis",
+    "licenseUrl": "https://www.kirchenkreis-eisleben-soemmerda.de/gesang-und-orgel/",
+    "credit": "Thalia Oelze und Martina Pohl · Evangelischer Kirchenkreis Eisleben-Sömmerda, 2020 · EG 13, Strophen 1–3. Text von Friedrich Heinrich Ranke, Musik von Georg Friedrich Händel. Orgelvorspiel gekürzt und Lautstärke angepasst."
+  },
+  {
+    "file": "./music/20-aufnahme.mp3",
+    "day": 20,
+    "title": "Es wird scho glei dumpa",
+    "artist": "Christa",
+    "source": "https://librivox.org/christmas-carol-collection-2011-by-various/",
+    "license": "LibriVox · Public Domain",
+    "licenseUrl": "https://librivox.org/pages/public-domain/",
+    "credit": "Gesang: Christa · LibriVox, Christmas Carol Collection 2011, Nr. 6. Gesangsfassung in österreichischer Mundart. Gesprochene Ansagen entfernt und Lautstärke angepasst."
+  },
+  {
+    "file": "./music/21-aufnahme.mp3",
+    "day": 21,
+    "title": "Fröhliche Weihnacht überall",
+    "artist": "Gaby",
+    "source": "https://librivox.org/christmas-carol-collection-2016-by-various/",
+    "license": "LibriVox · Public Domain",
+    "licenseUrl": "https://librivox.org/pages/public-domain/",
+    "credit": "Gesang: Gaby · LibriVox, Christmas Carol Collection 2016, Nr. 8. Gesprochene Ansagen entfernt und Lautstärke angepasst."
+  },
+  {
+    "file": "./music/22-aufnahme.mp3",
+    "day": 22,
+    "title": "Kommet, ihr Hirten",
+    "artist": "Christine Cremer",
+    "source": "https://lieder-kk-e-s.podigee.io/48-eg",
+    "license": "Freie Verwendung laut Kirchenkreis",
+    "licenseUrl": "https://www.kirchenkreis-eisleben-soemmerda.de/gesang-und-orgel/",
+    "credit": "Christine Cremer · Evangelischer Kirchenkreis Eisleben-Sömmerda, 2020 · EG 48. Deutsche Gesangsfassung, Lautstärke angepasst."
+  },
+  {
+    "file": "./music/23-aufnahme.mp3",
+    "day": 23,
+    "title": "Still, still, still",
+    "artist": "Lisa",
+    "source": "https://www.jamendo.com/track/1296695/still-still-still",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Gesang: Lisa · Album „7 jährige Lisa singt Weihnachtslieder“, Titel 2, Jamendo. Traditionelles Salzburger Wiegenlied. Die Stille nach dem Schluss wurde gekürzt, die Lautstärke angepasst. Bearbeitete Aufnahme unter CC BY-SA 3.0."
+  },
+  {
+    "file": "./music/24-festgelaeut.mp3",
+    "day": 24,
+    "title": "Festgeläut der Erlöserkirche in Köln-Rodenkirchen",
+    "artist": "SaintOuen",
+    "source": "https://commons.wikimedia.org/wiki/File:Rodenkirchen_Erloeserkirche_Glocken.OGG",
+    "license": "CC BY-SA 2.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+    "credit": "Vollgeläut der Erlöserkirche in Köln-Rodenkirchen, aufgenommen im März 2007 von SaintOuen. Für den Kalender gekürzt, von Tieftonrumpeln und Nebengeräuschen gereinigt und in der Lautstärke angepasst. Die Bearbeitung steht ebenfalls unter CC BY-SA 2.0 DE."
+  },
+  {
+    "day": 7,
+    "title": "Grünhainichener Engel mit Geige im goldgelben Mond",
+    "artist": "Geolina163",
+    "source": "https://commons.wikimedia.org/wiki/File:Wendt_und_K%C3%BChn_Gruenhainichen_Aussendekoration.jpg",
+    "credit": "Grünhainichener Engel mit Geige im Mond von Wendt & Kühn. Foto: Geolina163, Wikimedia Commons, CC BY-SA 4.0 (Ausschnitt, für das Web verkleinert).",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "./edition/photos/bild-07.webp"
   }
 ]

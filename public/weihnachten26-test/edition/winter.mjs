@@ -4,6 +4,7 @@ const gate=$('#gate'),cal=$('#calendar'),unlock=$('#unlock'),pass=$('#pass'),gat
 const mobile=()=>window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 const opened=openedDoors(safeGet(localStorage,OPENED_KEY)),urls=new Map(),painted=new Map();
 let descriptor,key,catalog,active,trigger,drawSeq=0,sceneSeq=0,trackAudio,coverKey,coverImg,invalidateSession=0;
+let releaseRecording;
 const storageID=()=> 'emis:test:view:'+descriptor.salt;
 function safeGet(store,k){try{return store.getItem(k)}catch{return null}}
 function safeSet(store,k,v){try{if(v===null)store.removeItem(k);else store.setItem(k,v)}catch{}}
@@ -75,6 +76,8 @@ function clearSound() {
     audio.load();
     audio.remove();
   }
+  releaseRecording?.();
+  releaseRecording = null;
   sound.replaceChildren();
 }
 function closeStory(){if(credits.open)credits.close();sceneSeq++;clearSound();active=null;pics.replaceChildren();letter.replaceChildren();if(dialog.open)dialog.close();trigger?.focus({preventScroll:true});}
@@ -95,26 +98,67 @@ function switchSound(day) {
   trackAudio = audio;
   sound.replaceChildren(audio, control);
 
+  const request = new AbortController();
+  let objectURL = '', loadingFile = false, triedFullFile = false;
+  releaseRecording = () => {
+    request.abort();
+    if (objectURL) URL.revokeObjectURL(objectURL);
+  };
+
   function show(action) {
     if (trackAudio === audio) control.textContent = '♪ ' + track.title + ' · ' + action;
   }
 
+  // Some servers return the full MP3 for a byte-range request. WebKit rejects
+  // that media response, but can play the same file from a local Blob URL.
+  async function loadFullFile() {
+    if (trackAudio !== audio || loadingFile) return;
+    loadingFile = true;
+    triedFullFile = true;
+    show('Wird geladen …');
+    try {
+      const response = await fetch(track.url, {signal: request.signal, credentials: 'same-origin'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const file = await response.blob();
+      if (trackAudio !== audio) return;
+      objectURL = URL.createObjectURL(file);
+      audio.src = objectURL;
+      if (document.hidden) show('Abspielen');
+      else play();
+    } catch (error) {
+      if (error.name !== 'AbortError') show('Erneut versuchen');
+    } finally {
+      loadingFile = false;
+    }
+  }
+
+  function mediaError() {
+    if (trackAudio !== audio || loadingFile) return;
+    if (triedFullFile) show('Erneut versuchen');
+    else loadFullFile();
+  }
+
   function play() {
-    // Stay inside the tap that opened the door, including on mobile Safari.
-    if (audio.error) audio.load();
     audio.play().catch(error => {
-      if (error.name !== 'AbortError') show(audio.error ? 'Erneut versuchen' : 'Abspielen');
+      if (error.name === 'AbortError' || trackAudio !== audio || loadingFile) return;
+      if (audio.error) mediaError();
+      else show('Abspielen');
     });
   }
 
   control.onclick = () => {
-    if (audio.paused || audio.ended) play();
+    if (loadingFile) return;
+    if (audio.error && !objectURL) loadFullFile();
+    else if (audio.paused || audio.ended || audio.error) {
+      if (audio.error) audio.load();
+      play();
+    }
     else audio.pause();
   };
   audio.addEventListener('playing', () => show('Pause'));
   audio.addEventListener('pause', () => show('Abspielen'));
   audio.addEventListener('ended', () => show('Noch einmal'));
-  audio.addEventListener('error', () => show('Erneut versuchen'));
+  audio.addEventListener('error', mediaError);
   audio.src = track.url;
   play();
 }

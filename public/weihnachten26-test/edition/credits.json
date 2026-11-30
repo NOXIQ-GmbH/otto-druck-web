@@ -297,14 +297,14 @@
     "credit": "Gesang: Lisa · Album „7 jährige Lisa singt Weihnachtslieder“, Titel 2, Jamendo. Traditionelles Salzburger Wiegenlied. Die Stille nach dem Schluss wurde gekürzt, die Lautstärke angepasst. Bearbeitete Aufnahme unter CC BY-SA 3.0."
   },
   {
-    "file": "./music/24-festgelaeut.mp3",
+    "file": "./music/24-zuercher-glocken.mp3",
     "day": 24,
-    "title": "Festgeläut der Erlöserkirche in Köln-Rodenkirchen",
-    "artist": "SaintOuen",
-    "source": "https://commons.wikimedia.org/wiki/File:Rodenkirchen_Erloeserkirche_Glocken.OGG",
-    "license": "CC BY-SA 2.0 DE",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
-    "credit": "Vollgeläut der Erlöserkirche in Köln-Rodenkirchen, aufgenommen im März 2007 von SaintOuen. Für den Kalender gekürzt, von Tieftonrumpeln und Nebengeräuschen gereinigt und in der Lautstärke angepasst. Die Bearbeitung steht ebenfalls unter CC BY-SA 2.0 DE."
+    "title": "Zürcher Sonntagsgeläut",
+    "artist": "polymorpheva (Freesound) über Pixabay",
+    "source": "https://pixabay.com/sound-effects/city-zurich-sunday-9am-61514/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "credit": "„zurich_sunday_9am“ von polymorpheva (Freesound), veröffentlicht über Pixabay. Für Heiligabend wurden die ersten 1:45 Minuten verwendet, der Pegel angepasst und das Ende sanft ausgeblendet."
   },
   {
     "day": 7,

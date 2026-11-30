@@ -108,6 +108,8 @@ if(args[0]){
   assert.equal(cat.days[12].music.title, 'Eisgekühlter Bommerlunder');
   assert.equal(cat.days[18].music.title, 'Lift Me Up');
   assert.equal(cat.days[23].music.lang, 'zxx');
+  assert.equal(cat.days[23].music.url, './music/24-zuercher-glocken.mp3');
+  assert.equal(cat.days[23].music.source, 'https://pixabay.com/sound-effects/city-zurich-sunday-9am-61514/');
   for(const c of Object.values(cat.covers))assert((await decipher(key,c.file,enc(c.file))).byteLength>50000);
   assert(cat.days.every(d=>d.images.length > 0),'A day is missing its picture');
   console.log('Private edition checked: covers, distinct pictures, 24 music assignments and local audio sources.');

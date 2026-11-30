@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {derive,importKey,decipher,embedUrl,openedDoors,doorPositions,OPENED_KEY,ITERATIONS} from '../public/weihnachten26-test/edition/vault.mjs';
+import {derive,importKey,decipher,openedDoors,doorPositions,OPENED_KEY,ITERATIONS} from '../public/weihnachten26-test/edition/vault.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
@@ -83,19 +83,34 @@ if(args[0]){
   const key=await importKey(await derive(fs.readFileSync(args[0],'utf8').trim(),meta.salt));
   const cat=JSON.parse(new TextDecoder().decode(await decipher(key,meta.catalog,enc(meta.catalog))));
   assert.equal(cat.days.length,24);
-  const hashes=new Set();const ids={4:'pEE58RRFZkM',9:'pZLIWoUbcyo',13:'t03Nh0hyBY4',19:'pFDu3Iu4WVA'};
+  assert(!/youtu(?:be|\.be)/i.test(JSON.stringify(cat)), 'Video links in the private edition');
+  const hashes=new Set();
+  const personalOriginals = new Set([4, 9, 13, 19]);
   for(const [i,d] of cat.days.entries()){assert.equal(d.day,i+1);assert.equal(d.text[0],'Meine liebe Emi,');assert(d.images.length||d.missing);
     for(const img of d.images){const bytes=img.file?new Uint8Array(await decipher(key,img.file,enc(img.file))):fs.readFileSync(new URL(prefix+img.publicURL,root));
       assert.equal(Buffer.from(bytes).subarray(8,12).toString(),'WEBP');assert(img.w>0&&img.h>0);
       const digest=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex');assert(!hashes.has(digest),'Repeated motif');hashes.add(digest);
     }
-    if(d.music.kind==='youtube'){const u=new URL(embedUrl(d.music,'https://otto-druck.de'));assert.equal(u.hostname,'www.youtube-nocookie.com');assert(!u.searchParams.has('playlist'));if(ids[d.day])assert.equal(u.pathname,'/embed/'+ids[d.day]);if(d.day===4)assert.equal(u.searchParams.get('start'),'260');}
-    else{assert.equal(d.music.kind,'audio');assert(d.music.licenseUrl&&d.music.credit);assert(fs.statSync(new URL(prefix+d.music.url,root)).size>50000);}
-    checks++;}
-  assert.equal(cat.days[8].music.title,'Azzuro');assert.equal(cat.days[23].music.lang,'zxx');assert.equal(cat.days[18].music.embedCheck,'unavailable-at-test-location');
+    const track = d.music;
+    if (track.kind === 'pending') {
+      assert(personalOriginals.has(d.day), 'Missing recording for day ' + d.day);
+      assert(!track.url && !track.source, 'Pending track must not send visitors elsewhere');
+    } else {
+      assert.equal(track.kind, 'audio');
+      assert.match(track.url, /^\.\/music\/[a-z0-9-]+\.mp3$/);
+      assert(track.credit && track.licenseUrl, 'Missing recording credit for day ' + d.day);
+      assert(fs.statSync(new URL(prefix + track.url, root)).size > 50000);
+    }
+    checks++;
+  }
+  assert.equal(cat.days[3].music.start, 260);
+  assert.equal(cat.days[8].music.title, 'Azzurro');
+  assert.equal(cat.days[12].music.title, 'Eisgekühlter Bommerlunder');
+  assert.equal(cat.days[18].music.title, 'Lift Me Up');
+  assert.equal(cat.days[23].music.lang, 'zxx');
   for(const c of Object.values(cat.covers))assert((await decipher(key,c.file,enc(c.file))).byteLength>50000);
-  assert(cat.days.every(d=>d.images.length||d.day===7&&d.missing),'Unexplained missing motif');
-  console.log('Private password check passed: both cover compositions, 24 unique day images, every day and original recording checked.');
+  assert(cat.days.every(d=>d.images.length > 0),'A day is missing its picture');
+  console.log('Private edition checked: covers, distinct pictures, 24 music assignments and local audio sources.');
 }
 
 const delayed = page(live, '2026-12-03T11:00:00Z');

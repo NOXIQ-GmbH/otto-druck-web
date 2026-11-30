@@ -21,9 +21,9 @@ document.querySelector('form').onsubmit=async e=>{e.preventDefault();const passw
         if(d().documentElement.scrollWidth>w+1||d().documentElement.scrollHeight>h+1)issues.push('Seite scrollt');
         if(p.getBoundingClientRect().height>0){const pr=p.getBoundingClientRect(),lr=l.getBoundingClientRect();if(lr.top<pr.top-1||lr.bottom>pr.bottom+1)issues.push('Briefdaten über Rand');}
         if(!d().querySelector('#sound').textContent.trim())issues.push('Musik fehlt');
-        if(d().querySelectorAll('#playback iframe').length)issues.push('Dritt-Player vor Zustimmung');
-        if(i===9&&!d().querySelector('#sound').textContent.includes('Azzuro'))issues.push('Titel 9');
-        if(i===7&&art.querySelector('img'))issues.push('Falscher Ersatzengel');
+        if(d().querySelectorAll('#experience iframe').length)issues.push('Externer Player');
+        if(i===9&&!d().querySelector('#sound').textContent.includes('Azzurro'))issues.push('Titel 9');
+        if(i===7&&!art.querySelector('img[alt*="Engel"]'))issues.push('Original-Engel fehlt');
         art.click();if(di.open||d().querySelector('#sound').childElementCount||!b.classList.contains('opened'))issues.push('Schließen/Öffnungszustand');if(issues.length)warnings.push(i+':'+issues.join(','));
         tests++;}
       rows.push(w+' × '+h+': 24/24 geöffnet und geschlossen. '+(warnings.length?'Prüfhinweise: '+warnings.join('; '):'Keine Layoutfehler.'));report.textContent=rows.join('\n');status.textContent=tests+' / 120';

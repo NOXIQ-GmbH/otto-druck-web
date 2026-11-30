@@ -22,11 +22,3 @@ export function doorPositions(mobile){
   r.push(mobile?{day:24,x:34.5,y:29.4,w:30,h:26.3}:{day:24,x:40.6,y:22.3,w:18.8,h:34.8});
   return r;
 }
-export function embedUrl(track,origin){
-  const id=new URL(track.source).searchParams.get('v');
-  if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))throw Error('Kein Originalvideo');
-  const url=new URL('https://www.youtube-nocookie.com/embed/'+id);
-  const params={autoplay:'1',playsinline:'1',controls:'1',rel:'0',loop:'0',enablejsapi:'1',origin};
-  if(track.start)params.start=String(track.start);
-  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));return url.href;
-}

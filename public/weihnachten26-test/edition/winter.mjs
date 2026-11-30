@@ -1,9 +1,9 @@
-import {OPENED_KEY,ITERATIONS,b64,un64,derive,importKey,decipher,openedDoors,doorPositions,embedUrl} from './vault.mjs';
+import {OPENED_KEY,ITERATIONS,b64,un64,derive,importKey,decipher,openedDoors,doorPositions} from './vault.mjs';
 const $=s=>document.querySelector(s),el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a;};
-const gate=$('#gate'),cal=$('#calendar'),unlock=$('#unlock'),pass=$('#pass'),gateState=$('#gateState'),cover=$('#cover'),doors=$('#doors'),dialog=$('#experience'),art=$('#artwork'),pics=$('#pictures'),paper=$('#parchment'),letter=$('#letter'),sound=$('#sound'),player=$('#playback'),credits=$('#credits');
+const gate=$('#gate'),cal=$('#calendar'),unlock=$('#unlock'),pass=$('#pass'),gateState=$('#gateState'),cover=$('#cover'),doors=$('#doors'),dialog=$('#experience'),art=$('#artwork'),pics=$('#pictures'),paper=$('#parchment'),letter=$('#letter'),sound=$('#sound'),credits=$('#credits');
 const mobile=()=>window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 const opened=openedDoors(safeGet(localStorage,OPENED_KEY)),urls=new Map(),painted=new Map();
-let descriptor,key,catalog,active,trigger,drawSeq=0,sceneSeq=0,trackAudio,yt,iframe,api,coverKey,coverImg,lastMode,invalidateSession=0;
+let descriptor,key,catalog,active,trigger,drawSeq=0,sceneSeq=0,trackAudio,coverKey,coverImg,invalidateSession=0;
 const storageID=()=> 'emis:test:view:'+descriptor.salt;
 function safeGet(store,k){try{return store.getItem(k)}catch{return null}}
 function safeSet(store,k,v){try{if(v===null)store.removeItem(k);else store.setItem(k,v)}catch{}}
@@ -66,51 +66,133 @@ async function drawCover(){
     ctx.drawImage(coverImg,x,y,dw,dh);
   }catch{if(gen===drawSeq){cal.querySelector('footer span').textContent='Deckblatt konnte nicht geladen werden · bitte neu laden.'}}
 }
-function clearSound(){const a=trackAudio;trackAudio=null;if(a){a.pause();a.removeAttribute('src');a.load();}
-  const y=yt;yt=null;try{y?.destroy()}catch{}if(iframe)iframe.remove();iframe=null;player.replaceChildren();player.hidden=true;sound.replaceChildren();}
+function clearSound() {
+  const audio = trackAudio;
+  trackAudio = null;
+  if (audio) {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    audio.remove();
+  }
+  sound.replaceChildren();
+}
 function closeStory(){if(credits.open)credits.close();sceneSeq++;clearSound();active=null;pics.replaceChildren();letter.replaceChildren();if(dialog.open)dialog.close();trigger?.focus({preventScroll:true});}
 function outbound(label,href){const a=el('a',null,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
-function switchSound(d){
-  const t=d.music;
-  if(t.kind==='audio'){const a=new Audio(t.url);a.preload='auto';a.loop=false;a.volume=.64;trackAudio=a;
-    const text=el('span',null,'♪ '+t.title);sound.append(text);
-    function retry(){if(trackAudio!==a)return;const b=el('button',null,t.title+' abspielen');b.type='button';b.onclick=()=>a.play().catch(()=>{if(trackAudio===a)sound.replaceChildren(el('span',null,'Wiedergabe hier nicht möglich.'),outbound('Originalaufnahme',t.source));});sound.replaceChildren(b);}
-    a.addEventListener('playing',()=>{if(trackAudio!==a)return;const b=el('button',null,'♪ '+t.title+' · Pause');b.onclick=()=>{a.pause();retry()};sound.replaceChildren(b);});
-    a.addEventListener('error',()=>{if(trackAudio===a)sound.replaceChildren(el('span',null,'Audio kann nicht geladen werden.'),outbound('Originalaufnahme',t.source));});
-    a.addEventListener('ended',retry);a.play().catch(retry);
-  }else if(t.kind==='youtube'){
-    const b=el('button',null,'♪ '+t.title+' · YouTube laden');b.type='button';b.title='Erst beim Antippen werden Daten an YouTube übertragen.';b.onclick=()=>loadPlayer(d);sound.append(b);
-    if(t.embedCheck==='unavailable-at-test-location'){sound.prepend(el('span',null,'Einbettung beim Test gesperrt.'));sound.append(outbound('Original bei YouTube',t.source));}
-  }else sound.append(el('span',null,'Keine freigegebene Aufnahme.'));
-}
-function playerAPI(){if(window.YT?.Player)return Promise.resolve(window.YT);if(api)return api;
-  api=new Promise((resolve,reject)=>{let script=el('script');script.referrerPolicy='strict-origin-when-cross-origin';script.src='https://www.youtube.com/iframe_api';const tm=setTimeout(()=>reject(Error('Player-API nicht verfügbar')),10000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(tm);resolve(window.YT)};script.onerror=()=>{clearTimeout(tm);reject(Error('Player-API nicht verfügbar'))};document.head.append(script)});return api;}
-function loadPlayer(d){
-  if(active!==d||iframe)return;const t=d.music,seq=sceneSeq;
-  player.hidden=false;const frame=el('iframe');iframe=frame;frame.title=t.title+' · YouTube';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;
-  const message=el('p',null,'Bei Bedarf im Player auf ▶ tippen.');player.append(frame,message);sound.replaceChildren(outbound(t.title+' · Original bei YouTube',t.source));
-  layout();frame.src=embedUrl(t,location.origin);
-  playerAPI().then(Y=>{if(active!==d||seq!==sceneSeq||iframe!==frame)return;
-    yt=new Y.Player(frame,{events:{onStateChange:e=>{if(seq!==sceneSeq)return;if(e.data===1){message.textContent='';}if(e.data===0){clearSound();switchSound(d);layout();}},
-      onAutoplayBlocked:()=>{if(seq===sceneSeq)message.textContent='Zum Starten im Player auf ▶ tippen.'},
-      onError:()=>{if(seq===sceneSeq){message.textContent='YouTube erlaubt hier keine Wiedergabe. Nutze bei Bedarf den Originallink.'}}}});
-  }).catch(()=>{if(seq===sceneSeq)message.textContent='Bei Bedarf im Player starten. Wenn YouTube die Wiedergabe sperrt, bleibt der Originallink.'});
+function switchSound(day) {
+  const track = day.music;
+  if (track.kind !== 'audio') {
+    sound.textContent = track.title + ' · Aufnahme fehlt';
+    return;
+  }
+
+  const audio = document.createElement('audio');
+  const control = el('button', null, '♪ ' + track.title);
+  control.type = 'button';
+  audio.preload = 'auto';
+  audio.volume = track.volume ?? .64;
+  audio.hidden = true;
+  trackAudio = audio;
+  sound.replaceChildren(audio, control);
+
+  function show(action) {
+    if (trackAudio === audio) control.textContent = '♪ ' + track.title + ' · ' + action;
+  }
+
+  function play() {
+    // Stay inside the tap that opened the door, including on mobile Safari.
+    if (audio.error) audio.load();
+    audio.play().catch(error => {
+      if (error.name !== 'AbortError') show(audio.error ? 'Erneut versuchen' : 'Abspielen');
+    });
+  }
+
+  control.onclick = () => {
+    if (audio.paused || audio.ended) play();
+    else audio.pause();
+  };
+  audio.addEventListener('playing', () => show('Pause'));
+  audio.addEventListener('pause', () => show('Abspielen'));
+  audio.addEventListener('ended', () => show('Noch einmal'));
+  audio.addEventListener('error', () => show('Erneut versuchen'));
+  audio.src = track.url;
+  play();
 }
 function makeLetter(d){letter.replaceChildren();const date=el('div','date',d.day+'. Dezember 2026');const title=el('h2','',d.title);title.id='storytitle';letter.append(date,title);
   for(const [i,t] of d.text.entries())letter.append(el('p',i===d.text.length-1?'sign':null,t));if(d.missing)letter.append(el('p','notice',d.missing));}
+const insetLetters = new Set([5, 6, 19, 20]);
+const leftLetters = new Set([4, 5, 6, 13, 15, 19, 20, 23, 24]);
+
+function layoutScene(day, ratio, portrait, roomWidth, roomHeight) {
+  const inset = insetLetters.has(day.day) && roomWidth >= 680 && roomHeight >= 390;
+  const left = leftLetters.has(day.day);
+  art.className = ['composed', portrait ? 'portrait' : 'wide', inset ? 'inset-letter' : 'wing-letter',
+    left ? 'paper-left' : 'paper-right', day.day === 20 ? 'aurora' : ''].join(' ');
+  const style = art.style;
+  const px = (name, value) => style.setProperty(name, Math.round(value) + 'px');
+
+  if (portrait) {
+    // Let the whole photo set its own aspect ratio. The note shares only its
+    // bottom edge, away from faces, buildings and the lights in the sky.
+    let width = roomWidth;
+    letter.style.fontSize = Math.min(19, Math.max(16, window.innerWidth * .047)) + 'px';
+    for (let attempt = 0; attempt < 5; attempt++) {
+      px('--card-w', width);
+      px('--photo-h', width / ratio);
+      const overflow = art.offsetHeight - roomHeight;
+      if (overflow <= 1) break;
+      const next = Math.max(roomWidth * .70, width - overflow * ratio);
+      if (width - next < 1) {
+        letter.style.fontSize = Math.max(13, parseFloat(letter.style.fontSize) - 1) + 'px';
+      }
+      width = next;
+    }
+    return;
+  }
+
+  let photoWidth, paperWidth, overlap, cardWidth;
+  if (inset) {
+    photoWidth = Math.min(roomWidth, roomHeight * ratio);
+    cardWidth = photoWidth;
+    paperWidth = photoWidth * (day.day === 20 ? .43 : .31);
+    overlap = 0;
+  } else {
+    paperWidth = Math.min(roomWidth * .40, Math.max(230, Math.min(380, roomWidth * .31)));
+    overlap = Math.min(70, roomWidth * .055);
+    // Keep an extra clear margin around the group portraits.
+    if ([9, 10, 13, 24].includes(day.day)) overlap = Math.min(overlap, roomWidth * .024);
+    photoWidth = Math.min(roomWidth - paperWidth + overlap, roomHeight * ratio);
+    cardWidth = photoWidth + paperWidth - overlap;
+  }
+  const height = photoWidth / ratio;
+  px('--card-w', cardWidth);
+  px('--card-h', height);
+  px('--photo-w', photoWidth);
+  px('--paper-w', paperWidth);
+  const maxPaperHeight = height * (day.day === 20 && inset ? .42 : .90);
+  const initialFont = Math.min(24, Math.max(17, paperWidth / 15));
+  for (let font = initialFont; font >= 11; font -= .5) {
+    letter.style.fontSize = font + 'px';
+    if (paper.offsetHeight <= maxPaperHeight) break;
+  }
+}
+
 function layout(){
-  if(!active)return;const d=active,w=window.innerWidth,h=window.innerHeight,stack=mobile(),hasPlayer=!player.hidden;
-  const pw=stack?Math.min(w*.90,362):Math.min(390,Math.max(210,w*.25)),ph=Math.max(200,Math.round(pw*9/16));
-  player.style.setProperty('--player-w',pw+'px');player.style.setProperty('--player-h',ph+'px');
-  const roomW=Math.min(stack?w*.94:w*(hasPlayer?.66:.85),w-(hasPlayer&&!stack?pw+35:14),1480);
-  const availableH=Math.max(stack?160:120,h-(stack?88:86)-(stack&&hasPlayer?ph+32:0));
+  if(!active)return;const d=active,w=window.innerWidth,h=window.innerHeight,stack=mobile();
+  const roomW=Math.min(stack?w*.94:w*.85,w-14,1480);
+  const availableH=Math.max(stack?160:120,h-(stack?88:86));
   art.dataset.day=String(d.day);
+  if (!d.baked && d.images.length) {
+    const aspect = d.images.reduce((sum, image) => sum + image.w / image.h, 0);
+    layoutScene(d, aspect, stack, Math.min(roomW, stack ? 520 : 1370), stack ? availableH : Math.min(availableH, h * .76));
+    return;
+  }
   art.className=[stack?'stacked':'',d.baked?'baked':'',d.images.length?'':'only-letter',d.day===20?'with-aurora':''].join(' ');
   const ratio=d.images.reduce((a,x)=>a+x.w/x.h,0)||1,rootStyle=art.style;
   const set=(name,px)=>rootStyle.setProperty(name,Math.round(px)+'px');
   if(d.baked&&!stack){const cw=Math.min(roomW,availableH*ratio);set('--card-w',cw);set('--card-h',cw/ratio);set('--photo-w',cw);return;}
   if(!d.images.length){set('--card-w',Math.min(roomW,530));set('--card-h',Math.min(availableH,stack?330:380));set('--photo-h',0);set('--photo-w',0);}
-  else if(stack){const dense=d.text.join(' ').length>270;let fs=Math.max(13,Math.min(w*.045,18));if(hasPlayer||h<660)fs=Math.min(fs,14.4);letter.style.fontSize=fs+'px';
+  else if(stack){const dense=d.text.join(' ').length>270;let fs=Math.max(13,Math.min(w*.045,18));if(h<660)fs=Math.min(fs,14.4);letter.style.fontSize=fs+'px';
     const bodyH=Math.min(availableH*.62,Math.max(95,fs*(3.3+Math.ceil(d.text.join(' ').length/(roomW/(fs*.51))))+(dense?28:20)));
     const pictureH=Math.min(roomW/ratio,availableH-bodyH);
     // A tall original sets the width of the whole object. There are no
@@ -119,11 +201,11 @@ function layout(){
     set('--card-w',cw);set('--photo-w',cw);set('--photo-h',Math.min(cw/ratio,pictureH));set('--card-h',Math.min(availableH,Math.min(cw/ratio,pictureH)+bodyH));
   }else{const paperW=Math.min(roomW*.55,Math.max(220,roomW*(ratio<1?.43:.34)));const photoW=Math.min(roomW-paperW,availableH*ratio);
     const ch=Math.min(availableH,photoW/ratio);set('--photo-w',photoW);set('--card-w',photoW+paperW);set('--card-h',ch);}
-  fitLetter(stack,hasPlayer);
+  fitLetter(stack);
 }
-function fitLetter(stack,hasPlayer){if(!active||paper.offsetHeight===0)return;
+function fitLetter(stack){if(!active||paper.offsetHeight===0)return;
   let font=stack?Math.min(window.innerWidth*.045,18):Math.min(26,Math.max(16,art.offsetWidth*.022));
-  if(hasPlayer&&stack)font=Math.min(font,15);const avail=()=>paper.clientHeight-parseFloat(getComputedStyle(paper).paddingTop)-parseFloat(getComputedStyle(paper).paddingBottom);
+  const avail=()=>paper.clientHeight-parseFloat(getComputedStyle(paper).paddingTop)-parseFloat(getComputedStyle(paper).paddingBottom);
   for(;font>11;font-=.5){letter.style.fontSize=font+'px';if(letter.scrollHeight<=avail()+1)break;}
   if(letter.scrollHeight>avail()+1&&stack){const extra=letter.scrollHeight-avail()+1,old=pics.clientHeight;const nh=Math.max(38,old-extra);art.style.setProperty('--photo-h',nh+'px');}
 }
@@ -142,7 +224,9 @@ $('#sources').onclick=()=>{if(!active)return;const box=$('#references');box.repl
   box.append(el('h3',null,heading),el('p',null,cr.credit||cr.artist||''));const links=el('p');if(cr.source)links.append(outbound('Originalquelle',cr.source));if(cr.licenseUrl){if(cr.source)links.append(' · ');links.append(outbound(cr.license,cr.licenseUrl));}else if(cr.license)links.append(' '+cr.license);box.append(links);}
   if(active.reference){const ref=active.reference,details=el('details');details.append(el('summary',null,'Hochgeladene Bildvorlage ansehen'));details.ontoggle=async()=>{if(!details.open||details.querySelector('img'))return;try{const im=el('img');im.alt=ref.alt;im.style.cssText='max-width:100%;height:auto;max-height:38vh';im.src=await imageURL(ref);details.append(im)}catch{details.append('Die Vorlage ist nicht geladen.')}};box.append(details);}
   credits.showModal();};$('#back').onclick=()=>credits.close();
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){if(trackAudio){trackAudio.pause();trackAudio.dispatchEvent(new Event('ended'));}if(iframe){const d=active;clearSound();switchSound(d);layout()}}});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) trackAudio?.pause();
+});
 window.addEventListener('pagehide',()=>{if(active)closeStory()});
 document.fonts?.ready.then(()=>{if(active)layout()});
 let raf;window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!catalog)return;positions();drawCover();layout()})});

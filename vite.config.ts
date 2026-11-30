@@ -14,11 +14,7 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 const localBindingConfig = {
-  main: "./worker.mjs",
-  assets: {
-    binding: "ASSETS",
-    run_worker_first: ["/weihnachten26/tage/*", "/weihnachten26/freigaben", "/weihnachten26/freigaben/"],
-  },
+  main: "vinext/server/fetch-handler",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
     ? [

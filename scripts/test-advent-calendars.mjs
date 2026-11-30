@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import {derive,importKey,decipher,embedUrl,openedDoors,doorPositions,OPENED_KEY,ITERATIONS} from '../public/weihnachten26-test/edition/vault.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
@@ -60,25 +61,41 @@ for (let day = 1; day <= 24; day++) {
   checks += 3;
 }
 
-for (const date of ['2025-01-01T00:00:00Z', '2026-11-30T12:00:00Z', '2027-01-01T00:00:00Z']) {
-  const storage = new Map([['emi-2026-opened', '[1,3]']]);
-  const p = page(test, date, storage);
-  for (let day = 1; day <= 24; day++) {
-    p.doors[day - 1].onclick();
-    assert.equal(p.alerts.length, 0, `Test ${day} always available`);
-    assert(p.elements['.overlay'].classes.has('active'));
-    const music = p.elements['.story'].children.find(e => e.className === 'music');
-    assert(music, `Test ${day} music link exists`);
-    assert.equal(new URL(music.href).hostname, 'www.youtube.com');
-    assert.equal(music.target, '_blank');
-    assert(music.textContent.includes('anhören (extern)'));
-    checks++;
-  }
-  assert.equal(storage.get('emi-2026-opened'), '[1,3]', 'Test never changes live storage');
-  assert.equal(JSON.parse(storage.get('emi-2026-test-opened')).length, 24);
-  const reload = page(test, date, storage);
-  assert(reload.doors.every(d => d.classes.has('opened')));
-  checks++;
+assert.equal(OPENED_KEY,'emi-2026-test-opened');
+assert.deepEqual([...openedDoors('[1,3,3,27,null]')],[1,3]);
+assert.deepEqual([...openedDoors('oops')],[]);
+assert(!test.includes('data:image')&&!test.includes('const data='));
+const prefix='public/weihnachten26-test/';
+const meta=JSON.parse(read(prefix+'edition/edition.json'));
+const enc=f=>fs.readFileSync(new URL(prefix+'edition/'+f,root));
+assert.equal(meta.iterations,ITERATIONS);
+const wrong=await importKey(await derive('deliberately-not-the-passphrase',meta.salt));
+await assert.rejects(decipher(wrong,meta.catalog,enc(meta.catalog)));
+for(const mobile of [false,true]){
+  const cells=doorPositions(mobile);assert.equal(cells.length,24);assert.equal(new Set(cells.map(p=>p.day)).size,24);
+  for(let i=0;i<24;i++){const a=cells[i];assert(a.x>=0&&a.y>=0&&a.x+a.w<=100&&a.y+a.h<=100);
+    for(const b of cells.slice(i+1))assert(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y,'Doors overlap');checks++;}
+}
+const testJs=read(prefix+'edition/winter.mjs');
+assert(!testJs.includes("'emi-2026-opened'")&&!testJs.includes('new Date('));
+const args=process.argv.slice(2);
+if(args[0]){
+  const key=await importKey(await derive(fs.readFileSync(args[0],'utf8').trim(),meta.salt));
+  const cat=JSON.parse(new TextDecoder().decode(await decipher(key,meta.catalog,enc(meta.catalog))));
+  assert.equal(cat.days.length,24);
+  const hashes=new Set();const ids={4:'pEE58RRFZkM',9:'pZLIWoUbcyo',13:'t03Nh0hyBY4',19:'pFDu3Iu4WVA'};
+  for(const [i,d] of cat.days.entries()){assert.equal(d.day,i+1);assert.equal(d.text[0],'Meine liebe Emi,');assert(d.images.length||d.missing);
+    for(const img of d.images){const bytes=img.file?new Uint8Array(await decipher(key,img.file,enc(img.file))):fs.readFileSync(new URL(prefix+img.publicURL,root));
+      assert.equal(Buffer.from(bytes).subarray(8,12).toString(),'WEBP');assert(img.w>0&&img.h>0);
+      const digest=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex');assert(!hashes.has(digest),'Repeated motif');hashes.add(digest);
+    }
+    if(d.music.kind==='youtube'){const u=new URL(embedUrl(d.music,'https://otto-druck.de'));assert.equal(u.hostname,'www.youtube-nocookie.com');assert(!u.searchParams.has('playlist'));if(ids[d.day])assert.equal(u.pathname,'/embed/'+ids[d.day]);if(d.day===4)assert.equal(u.searchParams.get('start'),'260');}
+    else{assert.equal(d.music.kind,'audio');assert(d.music.licenseUrl&&d.music.credit);assert(fs.statSync(new URL(prefix+d.music.url,root)).size>50000);}
+    checks++;}
+  assert.equal(cat.days[8].music.title,'Azzuro');assert.equal(cat.days[23].music.lang,'zxx');assert.equal(cat.days[18].music.embedCheck,'unavailable-at-test-location');
+  for(const c of Object.values(cat.covers))assert((await decipher(key,c.file,enc(c.file))).byteLength>50000);
+  assert(cat.days.every(d=>d.images.length||d.day===7&&d.missing),'Unexplained missing motif');
+  console.log('Private password check passed: both cover compositions, 24 unique day images, every day and original recording checked.');
 }
 
 const delayed = page(live, '2026-12-03T11:00:00Z');
@@ -93,4 +110,4 @@ for (const prefix of ['weihnachten26', 'weihnachten26-test']) {
   assert.equal(manifest.id, `/${prefix}/`);
   assert(manifest.icons.every(i => i.src.startsWith(`/${prefix}/`)));
 }
-console.log(`PASS ${checks} calendar scenarios: live date gates and persistence, all 24 test doors and external music links at past/current/future dates, isolated storage, noindex and app scopes.`);
+console.log(`PASS ${checks} calendar scenarios: live date gates, persistence, the private test gate, nonoverlapping doors, independent state, noindex and app scopes.`);

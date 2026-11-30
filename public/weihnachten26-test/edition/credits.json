@@ -1,0 +1,148 @@
+[
+  {
+    "file": "./music/01-stille-nacht.mp3",
+    "title": "Stille Nacht, heilige Nacht",
+    "artist": "Nachwuchssänger der Augsburger Domsingknaben",
+    "source": "https://openmusic.academy/docs/LRB9bdRui5jhYPEJ1EMYKd/chorsingen-easy-peasy-stille-nacht-heilige-nacht",
+    "credit": "Chorsingen Easy Peasy · Nachwuchssänger der Augsburger Domsingknaben · Satz: Ulrich Kaiser · Aufnahme, Schnitt und Mix: Dominik Billinger · unveränderte Aufnahme.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.de"
+  },
+  {
+    "file": "./music/02-leise-rieselt.mp3",
+    "title": "Leise rieselt der Schnee",
+    "artist": "Nachwuchssänger der Augsburger Domsingknaben",
+    "source": "https://openmusic.academy/docs/juDa4zeHdAb8ekh7EG3fxJ/chorsingen-easy-peasy-leise-rieselt-der-schnee",
+    "credit": "Chorsingen Easy Peasy · Nachwuchssänger der Augsburger Domsingknaben · Satz: Ulrich Kaiser · Aufnahme, Schnitt und Mix: Dominik Billinger · unveränderte Aufnahme.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.de"
+  },
+  {
+    "file": "./edition/photos/bild-05.webp",
+    "day": 5,
+    "artist": "David Kanigan",
+    "title": "Ein geschmückter Weihnachtsbaum",
+    "source": "https://www.pexels.com/photo/cozy-living-room-decorated-for-christmas-eve-29693547/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Vollständige Fotografie, verkleinert und als WebP gespeichert.",
+    "credit": "Ein geschmückter Weihnachtsbaum · David Kanigan. Vollständige Fotografie, verkleinert und als WebP gespeichert."
+  },
+  {
+    "file": "day08.webp",
+    "day": 8,
+    "title": "Dresdner Zwinger – Wallpavillon im Schnee",
+    "artist": "Christoph Münch",
+    "source": "https://commons.wikimedia.org/wiki/File:Dresden_Altstadt_-_Zwinger_Wallpavillon_im_Schnee,_Foto_Christoph_M%C3%BCnch.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "Schon im veröffentlichten Kalender verlinkte Originalfotografie: Aufnahme vom verschneiten Innenhof, ohne Beschnitt als WebP bereitgestellt.",
+    "credit": "Dresdner Zwinger – Wallpavillon im Schnee · Christoph Münch. Schon im veröffentlichten Kalender verlinkte Originalfotografie: Aufnahme vom verschneiten Innenhof, ohne Beschnitt als WebP bereitgestellt."
+  },
+  {
+    "file": "./music/10-salut-damour.mp3",
+    "title": "Salut d’amour, op. 12 – Liebesgruß",
+    "artist": "Emanuel Salvador (Violine) und Pau Casan (Klavier)",
+    "source": "https://commons.wikimedia.org/wiki/File:Edward_Elgar_-_Salut_d%27amour,_Op._12_-_Emanuel_Salvador_and_Pau_Casan_(2011).ogg",
+    "credit": "Edward Elgar · Emanuel Salvador (Violine) und Pau Casan (Klavier), 2011 · unverändert gespielt, für die Wiedergabe in MP3 konvertiert.",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "file": "day11.webp",
+    "day": 11,
+    "title": "Schloss Moritzburg am verschneiten Schlossteich",
+    "artist": "OlesyaV",
+    "source": "https://commons.wikimedia.org/wiki/File:Moritzburg_in_winter.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Schon im veröffentlichten Kalender verlinkte Originalfotografie mit verschneitem Vordergrund; ohne Beschnitt verkleinert und als WebP gespeichert.",
+    "credit": "Schloss Moritzburg am verschneiten Schlossteich · OlesyaV. Schon im veröffentlichten Kalender verlinkte Originalfotografie mit verschneitem Vordergrund; ohne Beschnitt verkleinert und als WebP gespeichert."
+  },
+  {
+    "file": "day14.webp",
+    "day": 14,
+    "title": "Dresdner Semperoper im Schnee",
+    "artist": "Christoph Münch",
+    "source": "https://commons.wikimedia.org/wiki/File:Dresden_Altstadt_-_Semperoper_im_Schnee,_Foto_Christoph_M%C3%BCnch.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "Schon im veröffentlichten Kalender verlinkte Originalfotografie der Oper mit komplett sichtbarem Dach, Tageslicht über dem Schnee; WebP ohne Beschnitt.",
+    "credit": "Dresdner Semperoper im Schnee · Christoph Münch. Schon im veröffentlichten Kalender verlinkte Originalfotografie der Oper mit komplett sichtbarem Dach, Tageslicht über dem Schnee; WebP ohne Beschnitt."
+  },
+  {
+    "file": "day15.webp",
+    "day": 15,
+    "title": "Schloss Pillnitz, Bergpalais im Winter",
+    "artist": "Erich Braun / Brück & Sohn Kunstverlag, Meißen (Archiv-Nr. 33599)",
+    "source": "https://commons.wikimedia.org/wiki/File:33599-Pillnitz-2013-Schloss_Pillnitz,_Bergpalais_Winter-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Schon im veröffentlichten Kalender verlinkte fotografische Winteransicht; ohne Beschnitt verkleinert und als WebP gespeichert.",
+    "credit": "Schloss Pillnitz, Bergpalais im Winter · Erich Braun / Brück & Sohn Kunstverlag, Meißen (Archiv-Nr. 33599). Schon im veröffentlichten Kalender verlinkte fotografische Winteransicht; ohne Beschnitt verkleinert und als WebP gespeichert."
+  },
+  {
+    "file": "day16.webp",
+    "day": 16,
+    "title": "Schloss Moritzburg in der Dämmerung",
+    "artist": "Dr. Bernd Gross",
+    "source": "https://commons.wikimedia.org/wiki/File:Schloss_Moritzburg_im_Winter_08.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Schon im veröffentlichten Kalender verlinkte Winteraufnahme vom realen Drehort, eigenständig und verschieden von Tag 11. Keine Filmszene, keine Aufnahme der Schauspieler. Ohne Beschnitt als WebP verkleinert.",
+    "credit": "Schloss Moritzburg in der Dämmerung · Dr. Bernd Gross. Schon im veröffentlichten Kalender verlinkte Winteraufnahme vom realen Drehort, eigenständig und verschieden von Tag 11. Keine Filmszene, keine Aufnahme der Schauspieler. Ohne Beschnitt als WebP verkleinert."
+  },
+  {
+    "file": "day17.webp",
+    "day": 17,
+    "title": "Lichter im verschneiten Bergdorf bei Einbruch der Nacht",
+    "artist": "Livia (@liviaphotographs)",
+    "source": "https://unsplash.com/photos/snow-covered-village-lights-up-at-dusk-in-mountains-mjE1VxiGc-Y",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "note": "Neu für den Test recherchierte Fotografie eines realen verschneiten Schweizer Dorfs mit Kirche und goldenen Lichtern. Keine Pyramide, keine computergenerierte Szene. Ohne Beschnitt als WebP verkleinert.",
+    "credit": "Lichter im verschneiten Bergdorf bei Einbruch der Nacht · Livia (@liviaphotographs). Neu für den Test recherchierte Fotografie eines realen verschneiten Schweizer Dorfs mit Kirche und goldenen Lichtern. Keine Pyramide, keine computergenerierte Szene. Ohne Beschnitt als WebP verkleinert."
+  },
+  {
+    "file": "day21.webp",
+    "day": 21,
+    "title": "Verschneites Dresden bei Nacht – Brühlsche Terrasse und Hofkirche",
+    "artist": "Helmut Brück / Brück & Sohn Kunstverlag, Meißen (Archiv-Nr. 33461)",
+    "source": "https://commons.wikimedia.org/wiki/File:33461-Dresden-2010-Br%C3%BChlsche_Terrasse_%2B_Hofkirche,_Winter-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Neu recherchierte echte Fotografie einer tief verschneiten Dresdner Promenade mit historischen Fassaden, einer Laternenreihe, erleuchteten Fenstern und der Hofkirche bei Abendlicht. Veröffentlicht vom Verlag, ohne Beschnitt als WebP verkleinert.",
+    "credit": "Verschneites Dresden bei Nacht – Brühlsche Terrasse und Hofkirche · Helmut Brück / Brück & Sohn Kunstverlag, Meißen (Archiv-Nr. 33461). Neu recherchierte echte Fotografie einer tief verschneiten Dresdner Promenade mit historischen Fassaden, einer Laternenreihe, erleuchteten Fenstern und der Hofkirche bei Abendlicht. Veröffentlicht vom Verlag, ohne Beschnitt als WebP verkleinert."
+  },
+  {
+    "file": "day22.webp",
+    "day": 22,
+    "title": "Advent auf dem Dresdner Neumarkt bei Abendlicht",
+    "artist": "Leonhard Lenz",
+    "source": "https://commons.wikimedia.org/wiki/File:Christmas_market_Neumarkt_Dresden_2025-12-04_16.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "note": "Neu recherchierte echte nächtliche Marktaufnahme vom 4. Dezember 2025. Nicht das Deckblatt, nicht die Szene des zweiten Türchens. Ohne Beschnitt verkleinert und als WebP bereitgestellt.",
+    "credit": "Advent auf dem Dresdner Neumarkt bei Abendlicht · Leonhard Lenz. Neu recherchierte echte nächtliche Marktaufnahme vom 4. Dezember 2025. Nicht das Deckblatt, nicht die Szene des zweiten Türchens. Ohne Beschnitt verkleinert und als WebP bereitgestellt."
+  },
+  {
+    "file": "./edition/photos/bild-23.webp",
+    "day": 23,
+    "artist": "Hồng Quang Official",
+    "title": "Weihnachtsstube mit Kaminfeuer",
+    "source": "https://www.pexels.com/photo/cozy-christmas-living-room-with-fireplace-35245967/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Vollständige Fotografie, verkleinert und als WebP gespeichert.",
+    "credit": "Weihnachtsstube mit Kaminfeuer · Hồng Quang Official. Vollständige Fotografie, verkleinert und als WebP gespeichert."
+  },
+  {
+    "file": "./music/24-kirchenglocken.mp3",
+    "title": "Festgeläut der Marienkirche Rostock",
+    "artist": "Schiwago",
+    "source": "https://commons.wikimedia.org/wiki/File:Rostock_Marienkirche_volles_Gelaeut.ogg",
+    "credit": "Aufnahme: Schiwago · volles Geläut der fünf Glocken zur Glockenweihe, 7. Mai 2011 · ohne Begleitmusik; für die Wiedergabe in MP3 konvertiert, gleiche Lizenz.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]

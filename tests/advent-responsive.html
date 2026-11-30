@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Advent-Test · Layout-Prüfung</title>
+<style>body{font:15px system-ui}iframe{position:absolute;top:125px;left:0;border:0;transform-origin:top left;opacity:.96}pre{white-space:pre-wrap;max-width:95vw}#panel{position:relative;z-index:2;background:white}input{font-size:16px}</style>
+<div id="panel"><h1>Advent-Test · fünf Bildschirmformate</h1>
+<form><label>Passwort der privaten Testfassung <input type="password" id="credential" autocomplete="off"></label> <button>Prüfen</button></form>
+<output id="summary">Bereit.</output><pre id="result"></pre></div><iframe title="Testkalender" src="./weihnachten26-test/"></iframe>
+<script type="module">
+// Test fixture only. Serve alongside the static preview, not on the company site.
+const dims=[[1920,1080],[1440,900],[1024,768],[390,844],[430,932]];
+const frame=document.querySelector('iframe'),pause=n=>new Promise(r=>setTimeout(r,n)),report=document.querySelector('#result'),status=document.querySelector('#summary');
+const until=async f=>{for(let i=0;i<180;i++){if(f())return;await pause(45)}throw Error('Zeitlimit')};
+const rows=[];const d=()=>frame.contentDocument;const overlap=(a,b)=>a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5;
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const password=document.querySelector('#credential').value;document.querySelector('#credential').value='';rows.length=0;report.textContent='';let tests=0;
+  try{
+    await until(()=>d()?.querySelector('#unlock'));if(d().querySelector('#gate').hidden===false){d().querySelector('#pass').value=password;d().querySelector('#unlock').requestSubmit();}
+    await until(()=>d()?.querySelectorAll('button.door').length===24);const before=localStorage.getItem('emi-2026-opened');
+    for(const [w,h] of dims){frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+Math.min(.7,(window.innerWidth-14)/w,(window.innerHeight-170)/h)+')';await pause(120);
+    const bounds=[...d().querySelectorAll('.door')].map(b=>b.getBoundingClientRect());for(let i=0;i<24;i++)for(let j=i+1;j<24;j++)if(overlap(bounds[i],bounds[j]))throw Error('Überlappende Türchen '+i+'/'+j);
+      let warnings=[];for(let i=1;i<=24;i++){let issues=[];const b=d().querySelector('[data-day="'+i+'"]');b.click();const art=d().querySelector('#artwork'),di=d().querySelector('#experience'),p=d().querySelector('#parchment'),l=d().querySelector('#letter');
+        await until(()=>di.open&&([...art.querySelectorAll('img')].every(im=>im.complete&&im.naturalWidth>0)));
+        const r=di.getBoundingClientRect();if(r.left<-.5||r.top<-.5||r.right>w+.5||r.bottom>h+.5)issues.push('Fenstergrenze');
+        if(d().documentElement.scrollWidth>w+1||d().documentElement.scrollHeight>h+1)issues.push('Seite scrollt');
+        if(p.getBoundingClientRect().height>0){const pr=p.getBoundingClientRect(),lr=l.getBoundingClientRect();if(lr.top<pr.top-1||lr.bottom>pr.bottom+1)issues.push('Briefdaten über Rand');}
+        if(!d().querySelector('#sound').textContent.trim())issues.push('Musik fehlt');
+        if(d().querySelectorAll('#playback iframe').length)issues.push('Dritt-Player vor Zustimmung');
+        if(i===9&&!d().querySelector('#sound').textContent.includes('Azzuro'))issues.push('Titel 9');
+        if(i===7&&art.querySelector('img'))issues.push('Falscher Ersatzengel');
+        art.click();if(di.open||d().querySelector('#sound').childElementCount||!b.classList.contains('opened'))issues.push('Schließen/Öffnungszustand');if(issues.length)warnings.push(i+':'+issues.join(','));
+        tests++;}
+      rows.push(w+' × '+h+': 24/24 geöffnet und geschlossen. '+(warnings.length?'Prüfhinweise: '+warnings.join('; '):'Keine Layoutfehler.'));report.textContent=rows.join('\n');status.textContent=tests+' / 120';
+    }
+    frame.contentWindow.location.reload();await until(()=>d()?.querySelectorAll('.door.opened').length===24);
+    if(localStorage.getItem('emi-2026-opened')!==before)throw Error('Live-Speicher verändert');
+    status.textContent='Fertig: '+tests+' Öffnungen; Speicher nach Reload geprüft.';report.textContent=rows.join('\n');
+  }catch(err){status.textContent='Abbruch: '+err.message;report.textContent=rows.join('\n')}
+};
+</script>

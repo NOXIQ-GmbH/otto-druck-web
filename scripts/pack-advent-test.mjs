@@ -24,4 +24,4 @@ function seal(name,buf){if(!/^[a-z0-9-]+\.bin$/.test(name))throw Error('Invalid 
 for(const [name,file] of Object.entries(assets))seal(name,fs.readFileSync(file));
 seal('calendar.bin',Buffer.from(JSON.stringify(catalog)));
 fs.writeFileSync(descriptor,JSON.stringify({format:1,iterations:ITERATIONS,salt:salt.toString('base64'),catalog:'calendar.bin'})+'\n');
-console.log('Sealed '+Object.keys(assets).length+' images and 24-day catalog.');
+console.log('Sealed '+Object.keys(assets).length+' assets and 24-day catalog.');

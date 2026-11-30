@@ -29,7 +29,7 @@ document.querySelector('form').onsubmit=async e=>{e.preventDefault();const passw
           audio.load();
           await until(()=>audio.currentSrc.startsWith('blob:')&&audio.readyState>=1&&!audio.error);
         }
-        if(i===9&&!d().querySelector('#sound').textContent.includes('Azzurro'))issues.push('Titel 9');
+        if(i===9&&!d().querySelector('#sound').textContent.includes('Alles aus Liebe'))issues.push('Titel 9');
         if(i===7&&!art.querySelector('img[alt*="engel" i]'))issues.push('Original-Engel fehlt');
         art.click();if(di.open||d().querySelector('#sound').childElementCount||!b.classList.contains('opened'))issues.push('Schließen/Öffnungszustand');if(issues.length)warnings.push(i+':'+issues.join(','));
         tests++;}

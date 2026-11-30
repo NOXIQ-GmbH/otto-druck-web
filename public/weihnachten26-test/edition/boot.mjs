@@ -1,2 +1,2 @@
-import {startCalendar} from './winter.mjs?v=7';
+import {startCalendar} from './winter.mjs?v=8';
 startCalendar();

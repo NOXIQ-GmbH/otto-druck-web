@@ -84,17 +84,20 @@ assert(!testJs.includes("'emi-2026-opened'")&&!testJs.includes('new Date('));
   assert.equal(cat.days.length,24);
   assert(!/youtu(?:be|\.be)/i.test(JSON.stringify(cat)), 'Video links in the private edition');
   const hashes=new Set();
-  const privateTracks = new Map([[9, "Alles aus Liebe"], [13, "Steh auf, wenn du am Boden bist"], [19, "Lift Me Up"]]);
+  const privateTracks = new Map([
+    [4, "5. Sinfonie in c-Moll – 1. Satz"],
+    [9, "Alles aus Liebe"],
+    [13, "Steh auf, wenn du am Boden bist"],
+    [16, "Drei Haselnüsse für Aschenbrödel – Lalala-Version"],
+    [19, "Lift Me Up"],
+  ]);
   for(const [i,d] of cat.days.entries()){assert.equal(d.day,i+1);assert.equal(d.text[0],'Meine liebe Emi,');assert(d.images.length||d.missing);
     for(const img of d.images){const bytes=img.file?new Uint8Array(await decipher(key,img.file,enc(img.file))):fs.readFileSync(new URL(prefix+img.publicURL,root));
       assert.equal(Buffer.from(bytes).subarray(8,12).toString(),'WEBP');assert(img.w>0&&img.h>0);
       const digest=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex');assert(!hashes.has(digest),'Repeated motif');hashes.add(digest);
     }
     const track = d.music;
-    if (d.day === 4) {
-      assert.equal(track.kind, 'pending');
-      assert(!track.url && !track.source, 'Pending track must not send visitors elsewhere');
-    } else if (privateTracks.has(d.day)) {
+    if (privateTracks.has(d.day)) {
       assert.equal(track.kind, 'audio');
       assert.equal(track.title, privateTracks.get(d.day));
       assert.equal(track.file, 'ton-' + String(d.day).padStart(2, '0') + '.bin');
@@ -109,7 +112,7 @@ assert(!testJs.includes("'emi-2026-opened'")&&!testJs.includes('new Date('));
     }
     checks++;
   }
-  assert.equal(cat.days[3].music.start, 260);
+  assert.equal(cat.days[3].music.start, 0);
   assert.equal(cat.days[23].music.lang, 'zxx');
   assert.equal(cat.days[23].music.url, './music/24-zuercher-glocken.mp3');
   assert.equal(cat.days[23].music.source, 'https://pixabay.com/sound-effects/city-zurich-sunday-9am-61514/');

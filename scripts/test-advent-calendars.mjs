@@ -14,8 +14,7 @@ const liveEdition = JSON.parse(read(livePrefix + 'edition/edition.json'));
 const liveKey = await importKey(un64(liveEdition.editionKey));
 const liveJs = read(livePrefix + 'edition/winter.mjs');
 const url = 'https://otto-druck.de/weihnachten26/';
-const assets = { fetch: request => new Response(null, {status: request.headers.has('Range') ? 206 : 200}) };
-const fetchAt = (path, time, options) => serveAdvent(new Request(url + path, options), assets, time);
+const fetchAt = (path, time, options) => serveAdvent(new Request(url + path, options), time);
 let checks = 0;
 assert.equal(LIVE_OPENED_KEY, 'emi-2026-opened');
 assert.equal(liveEdition.format, 3);
@@ -35,7 +34,14 @@ for (let day = 1; day <= 24; day++) {
   assert.equal(state.availableThrough, day);
   assert.equal(state.serverNow, midnight);
   assert.equal(state.nextReleaseAt, day === 24 ? null : midnight + 86400000);
-  const encrypted = fs.readFileSync(new URL(livePrefix + folder + 'karte.bin', root));
+  const destination = path => {
+    const response = fetchAt(path, midnight);
+    assert.equal(response.status, 307);
+    const location = response.headers.get('Location');
+    assert.match(location, /^\/weihnachten26\/archiv\/[a-f0-9]{36}\/[a-z0-9.-]+$/);
+    return new URL('public' + location, root);
+  };
+  const encrypted = fs.readFileSync(destination(folder + 'karte.bin'));
   const card = JSON.parse(new TextDecoder().decode(await decipher(liveKey, 'karte-' + number + '.bin', encrypted)));
   assert.equal(card.day, day);
   assert(card.title && card.text.length && card.images.length && card.music.kind === 'audio');
@@ -43,7 +49,7 @@ for (let day = 1; day <= 24; day++) {
   for (const media of [...card.images, card.music, card.reference].filter(Boolean)) {
     const path = media.assetURL ?? media.url ?? media.publicURL;
     assert(path.startsWith('./' + folder), 'Live media assigned to the wrong day');
-    assert(fs.statSync(new URL(livePrefix + path, root)).size > 0);
+    assert(fs.statSync(destination(path.slice(2))).size > 0);
     paths.push(path.slice(2));
   }
   for (const path of paths) {
@@ -52,15 +58,15 @@ for (let day = 1; day <= 24; day++) {
       assert.equal(locked.status, 404);
       assert(locked.headers.get('Cache-Control').includes('no-store'));
       assert.equal(await locked.text(), '');
-      assert.equal((await fetchAt(path, midnight, {method})).status, 200);
-      assert.equal((await fetchAt(path, Date.parse('2026-12-25T18:00:00+01:00'), {method})).status, 200);
+      assert.equal((await fetchAt(path, midnight, {method})).status, 307);
+      assert.equal((await fetchAt(path, Date.parse('2026-12-25T18:00:00+01:00'), {method})).status, 307);
       checks += 3;
     }
   }
 }
 
 assert.equal(releaseState(Date.parse('2026-11-01T10:00:00Z')).availableThrough, 0);
-assert.equal(fetchAt('tage/01/karte.bin', Date.parse('2026-12-03T11:00:00Z'), {headers: {Range: 'bytes=0-31'}}).status, 206);
+assert.equal(fetchAt('tage/01/karte.bin', Date.parse('2026-12-03T11:00:00Z'), {headers: {Range: 'bytes=0-31'}}).status, 307);
 assert.equal(fetchAt('freigaben', Date.now(), {method: 'POST'}).status, 405);
 assert.equal(await fetchAt('freigaben', Date.now(), {method: 'HEAD'}).text(), '');
 assert.equal(fetchAt('../weihnachten26-test/', Date.now()), null);

@@ -1,6 +1,8 @@
+import {largeScreenQuery,marketView,marketDoors} from './grossbild.mjs?v=1';
 import {OPENED_KEY,un64,importKey,decipher,openedDoors,doorPositions} from './vault.mjs?v=7';
 const $=s=>document.querySelector(s),el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a;};
 const loading=$('#loading'),cal=$('#calendar'),cover=$('#cover'),doors=$('#doors'),dialog=$('#experience'),art=$('#artwork'),pics=$('#pictures'),paper=$('#parchment'),letter=$('#letter'),sound=$('#sound'),credits=$('#credits');
+const largeScreen = window.matchMedia(largeScreenQuery);
 const mobile=()=>window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 const opened=openedDoors(safeGet(localStorage,OPENED_KEY)),urls=new Map(),painted=new Map();
 let key,catalog,active,trigger,drawSeq=0,sceneSeq=0,trackAudio,coverKey,coverImg;
@@ -34,7 +36,9 @@ async function readReleases() {
       stamp(painted.get(day), card);
     }));
     if (cards.some(card => card.status === 'rejected')) throw Error('Türchen konnte nicht geladen werden');
-    hint.textContent = defaultHint;
+    hint.textContent = largeScreen.matches && availableThrough > 0
+      ? 'Du kannst jetzt Türchen ' + availableThrough + ' öffnen.'
+      : defaultHint;
     if (state.nextReleaseAt !== null) {
       nextCheck = Math.max(100, state.nextReleaseAt - state.serverNow - (performance.now() - received) + 60);
     }
@@ -59,11 +63,16 @@ export async function startCalendar() {
     if (edition.format !== 3) throw Error('Unbekannte Kalenderfassung');
     key = await importKey(un64(edition.editionKey));
     catalog = {covers: edition.covers, days: Array.from({length: 24}, (_, i) => ({day: i + 1}))};
+    const prepareDesktop = largeScreen.matches;
+    if (prepareDesktop) {
+      renderBoard();
+      await refreshReleases();
+    }
     loading.hidden = true;
     cal.hidden = false;
     renderBoard();
-    requestAnimationFrame(() => doors.querySelector('button')?.focus({preventScroll: true}));
-    await refreshReleases();
+    if (!largeScreen.matches) requestAnimationFrame(() => doors.querySelector('button')?.focus({preventScroll: true}));
+    if (!prepareDesktop) await refreshReleases();
   } catch {
     loading.textContent = 'Der Adventskalender konnte nicht geladen werden. Bitte lade die Seite erneut.';
   }
@@ -87,7 +96,20 @@ function stamp(button, day) {
   if (seen && day.thumb) button.style.setProperty('--peek', 'url(' + day.thumb + ')');
   else button.style.removeProperty('--peek');
 }
-function positions(){for(const p of doorPositions(mobile())){const b=painted.get(p.day);if(b)Object.assign(b.style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%'});}}
+function positions() {
+  let coordinates;
+  if (largeScreen.matches && cal.clientWidth && cal.clientHeight) {
+    const view = marketView(cal.clientWidth, cal.clientHeight, catalog.covers);
+    for (const [name, px] of Object.entries(view.board)) doors.style.setProperty('--market-' + name, px + 'px');
+    coordinates = marketDoors(view, view.upright ? doorPositions(true) : []);
+  } else {
+    coordinates = doorPositions(mobile());
+  }
+  for (const {day, x, y, w, h} of coordinates) {
+    const button = painted.get(day);
+    if (button) Object.assign(button.style, {left: x+'%', top: y+'%', width: w+'%', height: h+'%'});
+  }
+}
 function renderBoard(){
   if(!painted.size)for(const d of catalog.days){const b=el('button',d.day===24?'door tree':'door');b.type='button';b.dataset.day=String(d.day);
     if(d.day===24){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path.setAttribute('d','M50 1L68 26H60L80 47H70L98 77H60V98H40V77H2L30 47H20L40 26H32Z');svg.append(path);b.append(svg);}
@@ -97,10 +119,18 @@ function renderBoard(){
     for(let i=0;i<9;i++){const g=el('span','glint','✦');Object.assign(g.style,{left:(10+i*43%81)+'%',top:(45+i*13%40)+'%',animationDelay:(i*-.58)+'s'});box.append(g);}}
 }
 async function drawCover(){
-  if(!catalog)return;const gen=++drawSeq,src=catalog.covers[mobile()?'portrait':'landscape'];
+  if (!catalog || !cal.clientWidth || !cal.clientHeight) return;
+  const gen = ++drawSeq;
+  const view = largeScreen.matches ? marketView(cal.clientWidth, cal.clientHeight, catalog.covers) : null;
+  const src = view ? view.source : catalog.covers[mobile() ? 'portrait' : 'landscape'];
   try{if(coverKey!==src.file){const im=new Image();im.src=await imageURL(src);await im.decode();if(gen!==drawSeq)return;coverImg=im;coverKey=src.file;}
     if(gen!==drawSeq||!coverImg)return;const w=cal.clientWidth,h=cal.clientHeight;if(!w||!h)return;
     const dpi=Math.min(devicePixelRatio||1,2),ctx=cover.getContext('2d');cover.width=Math.round(dpi*w);cover.height=Math.round(dpi*h);ctx.setTransform(dpi,0,0,dpi,0,0);
+    if (view) {
+      const image = view.image;
+      ctx.drawImage(coverImg, image.x, image.y, image.w, image.h);
+      return;
+    }
     const iw=coverImg.naturalWidth,ih=coverImg.naturalHeight,scale=Math.min(w/iw,h/ih),dw=iw*scale,dh=ih*scale,x=(w-dw)/2,y=(h-dh)/2;
     // Preserve every original pixel in the central plate. Only the outermost
     // sky/snow/side margins extend to differently shaped displays.
@@ -226,7 +256,9 @@ const insetLetters = new Set([5, 6, 19, 20]);
 const leftLetters = new Set([4, 5, 6, 13, 15, 19, 20, 23, 24]);
 
 function layoutScene(day, ratio, portrait, roomWidth, roomHeight) {
-  const inset = insetLetters.has(day.day) && roomWidth >= 680 && roomHeight >= 390;
+  const zwinger = largeScreen.matches && day.day === 8;
+  const inset = (insetLetters.has(day.day) && roomWidth >= 680 && roomHeight >= 390) ||
+    (zwinger && roomWidth >= 510 && roomHeight >= 310);
   const left = leftLetters.has(day.day);
   art.className = ['composed', portrait ? 'portrait' : 'wide', inset ? 'inset-letter' : 'wing-letter',
     left ? 'paper-left' : 'paper-right', day.day === 20 ? 'aurora' : ''].join(' ');
@@ -256,7 +288,7 @@ function layoutScene(day, ratio, portrait, roomWidth, roomHeight) {
   if (inset) {
     photoWidth = Math.min(roomWidth, roomHeight * ratio);
     cardWidth = photoWidth;
-    paperWidth = photoWidth * (day.day === 20 ? .43 : .31);
+    paperWidth = photoWidth * (zwinger ? .36 : day.day === 20 ? .43 : .31);
     overlap = 0;
   } else {
     paperWidth = Math.min(roomWidth * .40, Math.max(230, Math.min(380, roomWidth * .31)));
@@ -271,7 +303,7 @@ function layoutScene(day, ratio, portrait, roomWidth, roomHeight) {
   px('--card-h', height);
   px('--photo-w', photoWidth);
   px('--paper-w', paperWidth);
-  const maxPaperHeight = height * (day.day === 20 && inset ? .42 : .90);
+  const maxPaperHeight = height * (zwinger && inset ? .45 : day.day === 20 && inset ? .42 : .90);
   const initialFont = Math.min(24, Math.max(17, paperWidth / 15));
   for (let font = initialFont; font >= 11; font -= .5) {
     letter.style.fontSize = font + 'px';

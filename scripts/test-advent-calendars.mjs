@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {serveAdvent, releaseState} from '../lib/advent-release.mjs';
 import {OPENED_KEY as LIVE_OPENED_KEY} from '../public/weihnachten26/edition/vault.mjs';
+import {marketView, marketDoors} from '../public/weihnachten26/edition/grossbild.mjs';
 import assert from 'node:assert/strict';
 import {un64,importKey,decipher,openedDoors,doorPositions,OPENED_KEY} from '../public/weihnachten26-test/edition/vault.mjs';
 
@@ -12,6 +13,24 @@ const test = read('public/weihnachten26-test/index.html');
 const livePrefix = 'public/weihnachten26/';
 const liveEdition = JSON.parse(read(livePrefix + 'edition/edition.json'));
 const liveKey = await importKey(un64(liveEdition.editionKey));
+// A viewport wider than the original illustration used to put the outer
+// columns over colour bands. Verify the cover and hit boxes together.
+for (const [width, height] of [[1882,836], [1920,1080], [1440,900], [1024,768], [744,1133], [768,1024], [3440,1440]]) {
+  const view = marketView(width, height, liveEdition.covers);
+  const {image, board} = view;
+  assert(image.x <= .01 && image.y <= .01);
+  assert(image.x + image.w >= width - .01 && image.y + image.h >= height - .01);
+  assert(board.left >= 0 && board.top >= 0 && board.left + board.width <= width && board.top + board.height <= height);
+  if (width === 1882) assert(board.left > 200 && board.width < 1400);
+  const cells = marketDoors(view, doorPositions(true));
+  assert.equal(new Set(cells.map(cell => cell.day)).size, 24);
+  for (const [index, a] of cells.entries()) {
+    assert(a.x >= 0 && a.y >= 0 && a.x + a.w <= 100.001 && a.y + a.h <= 100.001);
+    for (const b of cells.slice(index + 1)) {
+      assert(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+    }
+  }
+}
 const liveJs = read(livePrefix + 'edition/winter.mjs');
 const url = 'https://otto-druck.de/weihnachten26/';
 const fetchAt = (path, time, options) => serveAdvent(new Request(url + path, options), time);

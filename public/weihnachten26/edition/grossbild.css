@@ -1,0 +1,24 @@
+/* The link's media query limits these rules to desktop and tablet. */
+#doors {
+  inset: auto;
+  left: var(--market-left);
+  top: var(--market-top);
+  width: var(--market-width);
+  height: var(--market-height);
+}
+.door {
+  background: transparent;
+  border-color: #fff2d5a1;
+  font-size: clamp(17px, 2.85vmin, 29px);
+}
+.door[aria-disabled="false"]:not(.opened):not(.tree) {
+  border-color: #ffe2a2;
+  box-shadow: inset 0 0 0 1px #754b2f52;
+}
+.door:focus-visible { outline: 2px solid #fff0c7; outline-offset: 3px; }
+.door.tree:not(.opened) path { fill: #20170912; }
+#artwork.composed.inset-letter[data-day="8"] #parchment {
+  inset: auto 2% 2.8% auto;
+  transform: rotate(.6deg);
+  padding: clamp(9px, 1.5vmin, 17px) clamp(12px, 1.9vmin, 23px);
+}

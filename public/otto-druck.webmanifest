@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "OTTO-Druck | Druck & Medien",
+  "short_name": "OTTO-Druck",
+  "description": "Druckprodukte finden, Angebote anfragen und Druckdaten übermitteln.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/assets/otto-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/otto-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Angebot anfragen",
+      "url": "/anfrage"
+    },
+    {
+      "name": "Druckdaten hochladen",
+      "url": "/druckdaten"
+    },
+    {
+      "name": "Kontakt",
+      "url": "/kontakt"
+    }
+  ]
+}

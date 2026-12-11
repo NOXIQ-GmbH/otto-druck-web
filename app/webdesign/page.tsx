@@ -1,3 +1,4 @@
+import PhoneServices from "@/components/phone-services";
 import {Header,Footer} from "@/components/site-chrome";
 import {ArrowRight,ArrowDown,Check} from "lucide-react";
 import RevealGrid from "@/components/reveal-grid";
@@ -5,7 +6,14 @@ import {webServices,webSteps} from "@/lib/web-services";
 export const metadata={title:"Webgestaltung & Programmierung – Webseiten mit Charakter",description:"Individuelle Webseiten, Relaunch und Webprogrammierung. Persönliche Beratung, klare Inhalte und Gestaltung für Smartphone und Desktop.",alternates:{canonical:"/webdesign"}};
 const inquiry="/anfrage?produkt=Webseite";
 export default function Web(){return <><Header/><main className="web-studio">
-<section className="web-hero"><div className="wrap"><div className="web-breadcrumb"><a href="/">OTTO-Druck</a><span>/</span>Webgestaltung & Programmierung</div><div className="web-hero-grid"><div><p className="web-kicker">Design & Entwicklung</p><h1>Webseiten, die<br/><em>Eindruck</em><br/>machen.</h1><p className="web-lead">Ihr Unternehmen verdient einen digitalen Auftritt, der heute zu Ihnen passt. Klar gestaltet. Durchdacht aufgebaut. Persönlich begleitet.</p><a className="web-button" href={inquiry}>Über Ihre Webseite sprechen <ArrowRight size={19}/></a><a className="web-text-link" href="#web-leistungen">Leistungen entdecken <ArrowDown size={16}/></a></div><figure className="web-hero-visual"><img src="/assets/webdesign-studio-de.png" alt="Designstudie mit einer Hotelwebseite auf Monitor und Smartphone" width="1536" height="1024"/><figcaption>Designstudie · Jeder Auftritt wird individuell entwickelt.</figcaption></figure></div><div className="web-principles"><span>Individuelles Webdesign</span><span>Für Smartphone & Desktop</span><span>Ein persönlicher Ansprechpartner</span></div></div></section>
+<h1 className="phone-only wrap phone-web-title">Webgestaltung</h1>
+<PhoneServices
+  items={webServices.map(({ title, text, features }) => ({ title, text, examples: features.join(" · ") }))}
+  steps={webSteps}
+  inquiry={inquiry}
+  label="Webgestaltung anfragen"
+/>
+<section className="web-hero"><div className="wrap"><div className="web-breadcrumb"><a href="/">OTTO-Druck</a><span>/</span>Webgestaltung & Programmierung</div><div className="web-hero-grid"><div><p className="web-kicker">Design & Entwicklung</p><h1>Webseiten, die<br/><em>Eindruck</em><br/>machen.</h1><p className="web-lead">Ihr Unternehmen verdient einen digitalen Auftritt, der heute zu Ihnen passt. Klar gestaltet. Durchdacht aufgebaut. Persönlich begleitet.</p><a className="web-button" href={inquiry}>Über Ihre Webseite sprechen <ArrowRight size={19}/></a><a className="web-text-link" href="#web-leistungen">Leistungen entdecken <ArrowDown size={16}/></a></div><figure className="web-hero-visual"><img loading="lazy" src="/assets/webdesign-studio-de.png" alt="Designstudie mit einer Hotelwebseite auf Monitor und Smartphone" width="1536" height="1024"/><figcaption>Designstudie · Jeder Auftritt wird individuell entwickelt.</figcaption></figure></div><div className="web-principles"><span>Individuelles Webdesign</span><span>Für Smartphone & Desktop</span><span>Ein persönlicher Ansprechpartner</span></div></div></section>
 <section className="web-intro wrap"><p className="web-kicker">Mehr als eine digitale Visitenkarte</p><div><h2>Ein guter Auftritt<br/>beginnt mit einer klaren Idee.</h2><p>Was sollen Besucher über Sie erfahren – und was sollen sie als Nächstes tun? Daraus entwickeln wir Struktur, Gestaltung und Funktionen. Für den ersten eigenen Webauftritt genauso wie für die Modernisierung einer bestehenden Webseite.</p></div></section>
 <section className="web-examples wrap"><div className="web-section-heading"><p className="web-kicker">So könnte Ihr Auftritt aussehen</p><h2>Drei Ideen.<br/>Drei digitale Möglichkeiten.</h2><p>Von der Unternehmenswebseite bis zur individuellen Funktion: Diese Beispielansichten zeigen mögliche Richtungen für Ihr Projekt.</p></div><RevealGrid className="web-example-grid">{[
 ["Unternehmenswebseite","Leistungen, Projekte und Kontakt in einem klaren Markenauftritt.","/assets/web-example-company.png"],

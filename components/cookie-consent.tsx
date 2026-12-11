@@ -133,12 +133,12 @@ export default function CookieConsent() {
             </div>
           </div>
           <p>
-            OTTO-Druck setzt aktuell keine Analyse-, Marketing- oder Trackingdienste ein.
-            Wir speichern nur Ihre Auswahl lokal in diesem Browser.
+            <span className="wide-only">OTTO-Druck setzt aktuell keine Analyse-, Marketing- oder Trackingdienste ein. Wir speichern nur Ihre Auswahl lokal in diesem Browser.</span>
+            <span className="phone-only">Wir speichern nur Ihre Auswahl in diesem Browser. Wir verwenden kein Tracking.</span>
           </p>
           <div className="cookie-actions">
-            <button className="cookie-primary" onClick={saveNecessary}>Nur notwendige verwenden</button>
-            <button className="cookie-secondary" onClick={() => setSettings(true)}>Einstellungen ansehen</button>
+            <button className="cookie-primary" onClick={saveNecessary}>Nur notwendige<span className="wide-only"> verwenden</span></button>
+            <button className="cookie-secondary" onClick={() => setSettings(true)}>Einstellungen<span className="wide-only"> ansehen</span></button>
           </div>
           <div className="cookie-links">
             <a href="/datenschutz">Datenschutzerklärung</a>

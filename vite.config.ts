@@ -14,7 +14,10 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 const localBindingConfig = {
-  main: "vinext/server/fetch-handler",
+  main: "./worker/index.ts",
+  // The retired Live calendar must reach the Worker before static asset
+  // serving (including Cloudflare's index.html redirects).
+  assets: { run_worker_first: ["/weihnachten26", "/weihnachten26/*"] },
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
     ? [
